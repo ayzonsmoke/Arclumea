@@ -1927,6 +1927,25 @@ function lab(id) {
   if (id !== "flight") $("#run").remove();
   function render() {
     cancelAnimationFrame(frame);
+    const invalid = input.querySelector(".exact:invalid");
+    const launch = input.querySelector("#run");
+    if (launch) launch.disabled = !!invalid;
+    if (invalid) {
+      const name = invalid
+        .getAttribute("aria-label")
+        .replace(" exact value", "");
+      res.innerHTML =
+        '<p role="alert">' +
+        esc(name) +
+        " requires a value from " +
+        invalid.min +
+        " to " +
+        invalid.max +
+        " in steps of " +
+        invalid.step +
+        ".</p>";
+      return;
+    }
     let [a, b, c, d, e] = [
       ...input.querySelectorAll("input:not(.exact),select"),
     ].map((el) => {
@@ -2426,6 +2445,7 @@ function lab(id) {
     const out = range.parentNode.querySelector("output");
     const exact = document.createElement("input");
     exact.type = "number";
+    exact.required = true;
     exact.className = "exact";
     exact.setAttribute("aria-label", cfg[i][0] + " exact value");
     for (let prop of ["min", "max", "step", "value"]) exact[prop] = range[prop];
@@ -2436,9 +2456,11 @@ function lab(id) {
     exact.oninput = () => {
       if (exact.value && exact.validity.valid) range.value = exact.value;
     };
-    exact.onchange = () => {
-      exact.value = range.value;
-      render();
+    exact.onkeydown = (e) => {
+      if (e.key === "Escape") {
+        exact.value = range.value;
+        render();
+      }
     };
   });
   input.oninput = render;

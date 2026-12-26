@@ -44,6 +44,22 @@ const { chromium } = require("playwright-core"),
     assert.equal(await p.innerText("#answer"), "1");
     await p.click('nav a[href="#home"]');
     await p.click(".hero a");
+    const speed = p.locator(".exact").first();
+    for (const bad of ["1000", "", "5.5"]) {
+      await speed.fill(bad);
+      await speed.blur();
+      assert.equal(await p.isDisabled("#run"), true);
+      assert.match(await p.innerText("#results"), /1 to 70/);
+      assert.equal(await p.locator("#results .metrics").count(), 0);
+    }
+    await speed.press("Escape");
+    assert.equal(await speed.inputValue(), "25");
+    await speed.fill("30");
+    assert.equal(
+      await p.locator("input[type=range]").first().inputValue(),
+      "30",
+    );
+    assert.equal(await p.isEnabled("#run"), true);
     await p.click("#run");
     await p.waitForTimeout(240);
     assert.doesNotMatch(await p.innerText("#clock"), /Ready/);
