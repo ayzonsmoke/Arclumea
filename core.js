@@ -47,7 +47,13 @@ const Arc = (() => {
           throw Error("Use brackets, e.g. sin(30).");
         const a = read();
         if (tokens[i++] !== ")") throw Error("Missing closing bracket.");
-        f = t === "(" ? a : (x) => funcs[t](a(x));
+        f =
+          t === "("
+            ? a
+            : (x) => {
+                const value = a(x);
+                return Number.isFinite(value) ? funcs[t](value) : NaN;
+              };
       } else if (t === "x") f = (x) => x;
       else if (t === "pi") f = () => Math.PI;
       else if (t === "e") f = () => Math.E;
@@ -82,22 +88,29 @@ const Arc = (() => {
           continue;
         }
         const b = read(op === "^" ? 3 : p);
-        f = (x) =>
-          op === "+"
-            ? a(x) + b(x)
+        f = (x) => {
+          const left = a(x),
+            right = b(x);
+          if (!Number.isFinite(left) || !Number.isFinite(right)) return NaN;
+          return op === "+"
+            ? left + right
             : op === "-"
-              ? a(x) - b(x)
+              ? left - right
               : op === "*"
-                ? a(x) * b(x)
+                ? left * right
                 : op === "/"
-                  ? a(x) / b(x)
-                  : a(x) ** b(x);
+                  ? left / right
+                  : left ** right;
+        };
       }
       return f;
     }
     const f = read();
     if (i !== tokens.length) throw Error("Check brackets and operators.");
-    return f;
+    return (x) => {
+      const value = f(x);
+      return Number.isFinite(value) ? value : NaN;
+    };
   }
   function flight(v, a, g) {
     const u = v * Math.cos((a * Math.PI) / 180),
