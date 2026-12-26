@@ -33,6 +33,21 @@ const { chromium } = require("playwright-core"),
     await p.check("#calculus");
     assert.match(await p.innerText("#analysis"), /8\b/);
     assert.match(await p.innerText("#analysis"), /-15.333/);
+    await p.fill("#f1", "");
+    await p.fill("#f2", "1/(x-4)");
+    await p.click("summary");
+    const [download] = await Promise.all([
+      p.waitForEvent("download"),
+      p.click("#csv"),
+    ]);
+    const data = require("node:fs")
+      .readFileSync(await download.path(), "utf8")
+      .trimEnd()
+      .split(/\r?\n/);
+    assert.equal(data.length, 14);
+    assert.equal(data[0], "x,f(x),h(x)");
+    assert.equal(data[7], "4,7,");
+    await p.click("summary");
     await p.click("#in");
     await p.click("#demo");
     await p.click("summary");
