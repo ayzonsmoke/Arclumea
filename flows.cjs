@@ -55,6 +55,25 @@ const { chromium } = require("playwright-core"),
     assert.match(await p.innerText("#feedback"), /Answer/);
     await p.click("#next");
     await p.evaluate(() => (window.print = () => {}));
+    await p.getByText("Worksheet options", { exact: true }).click();
+    await p.selectOption("#count", "3");
+    await p.selectOption("#spacing", "1");
+    await p.uncheck("#answers");
+    await p.click("#sheet");
+    assert.equal(await p.locator("aside .sheet").count(), 3);
+    assert.equal(await p.locator("aside section").count(), 3);
+    assert.doesNotMatch(await p.textContent("aside"), /Worked answers/);
+    const pages = async () =>
+      (await p.pdf({ preferCSSPageSize: true }))
+        .toString("latin1")
+        .match(/\/Type \/Page\b/g).length;
+    assert.equal(await pages(), 3);
+    await p.evaluate(() => window.onafterprint());
+    await p.check("#answers");
+    await p.click("#sheet");
+    assert.equal(await pages(), 4);
+    await p.evaluate(() => window.onafterprint());
+    await p.evaluate(() => (window.print = () => {}));
     for (const id of await p.evaluate(() => tools.map((t) => t[0]))) {
       await p.evaluate((id) => {
         history.replaceState(null, "", "#practice/" + id);
