@@ -43,6 +43,25 @@ const { chromium } = require("playwright-core"),
     await p.press("#expr", "Enter");
     assert.equal(await p.innerText("#answer"), "1");
     await p.click('nav a[href="#home"]');
+    await p.click('a[href="#calc"]');
+    await p.fill("#expr", "2+3");
+    await p.press("#expr", "Enter");
+    for (const name of ["×", "4", "="])
+      await p.getByRole("button", { name, exact: true }).click();
+    assert.equal(await p.innerText("#answer"), "20");
+    await p.press("#expr", "-");
+    await p.press("#expr", "2");
+    await p.press("#expr", "=");
+    assert.equal(await p.innerText("#answer"), "18");
+    await p.press("#expr", "7");
+    assert.equal(await p.inputValue("#expr"), "7");
+    await p.fill("#expr", "-3");
+    await p.press("#expr", "Enter");
+    await p.getByRole("button", { name: "²", exact: true }).click();
+    assert.equal(await p.innerText("#answer"), "9");
+    await p.press("#expr", "Escape");
+    assert.equal(await p.inputValue("#expr"), "");
+    await p.click('nav a[href="#home"]');
     await p.click(".hero a");
     await p.click("#run");
     await p.waitForTimeout(240);
