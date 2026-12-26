@@ -257,7 +257,7 @@ function calculator() {
   let log = read("history", []),
     deg = read("deg", true);
   $("#inputs").innerHTML =
-    `<div class="row between"><h3>Expression</h3><button id="deg" class="on"></button></div><input class="field" aria-label="Expression" id="expr" placeholder="e.g. sin(30) + 2^3"><div class="big value" id="answer" aria-live="polite">0</div><div class="keys">${["sin", "cos", "tan", "π", "AC", "asin", "acos", "atan", "!", "⌫", "ln", "log", "sqrt", "^", "÷", "7", "8", "9", "(", ")", "4", "5", "6", "×", "−", "1", "2", "3", "²", "+", "0", ".", "e", "Ans", "="].map((k) => "<button>" + k + "</button>").join("")}</div><p>log uses base 10. ln uses base e. Press Enter to save a result.</p>`;
+    `<div class="row between"><h3>Expression</h3><button id="deg" class="on"></button></div><input class="field" aria-label="Expression" id="expr" placeholder="e.g. sin(30) + 2^3"><div class="big value" id="answer" aria-live="polite">0</div><div class="keys">${["sin", "cos", "tan", "π", "AC", "asin", "acos", "atan", "!", "⌫", "ln", "log", "sqrt", "^", "÷", "7", "8", "9", "(", ")", "4", "5", "6", "×", "−", "1", "2", "3", "²", "+", "0", ".", "e", "Ans", "="].map((k) => "<button>" + k + "</button>").join("")}</div><p>log uses base 10. ln uses base e. Press Enter or = to save. Continue with an operator, type a new number or press Escape to clear.</p>`;
   const input = $("#expr");
   function historyView() {
     $("#results").innerHTML =
@@ -287,7 +287,21 @@ function calculator() {
         }),
     );
   }
+  let committed = null;
+  function continueWith(key) {
+    if (committed === null) return;
+    if (
+      input.selectionStart === 0 &&
+      input.selectionEnd === input.value.length &&
+      ["+", "-", "−", "*", "×", "/", "÷", "^", "²", "!"].includes(key)
+    ) {
+      input.value = committed < 0 ? "(" + committed + ")" : String(committed);
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
+    committed = null;
+  }
   function update(commit = false) {
+    committed = null;
     $("#deg").textContent = deg ? "DEG" : "RAD";
     let q = input.value.trim();
     try {
@@ -299,6 +313,8 @@ function calculator() {
         log = log.slice(0, 25);
         save("history", log);
         historyView();
+        committed = a;
+        input.focus();
         input.select();
       }
     } catch (e) {
@@ -312,12 +328,20 @@ function calculator() {
   };
   input.oninput = update;
   input.onkeydown = (e) => {
-    if (e.key === "Enter") update(true);
+    if (e.key === "Enter" || e.key === "=") {
+      e.preventDefault();
+      update(true);
+    } else if (e.key === "Escape") {
+      input.value = "";
+      update();
+    } else if (!e.ctrlKey && !e.metaKey && e.key.length === 1)
+      continueWith(e.key);
   };
   $(".keys").onclick = (e) => {
     if (e.target.tagName !== "BUTTON") return;
-    let k = e.target.textContent,
-      i = input.selectionStart,
+    let k = e.target.textContent;
+    continueWith(k);
+    let i = input.selectionStart,
       j = input.selectionEnd;
     if (k === "=") return update(true);
     if (k === "AC") input.value = "";
