@@ -1,6 +1,19 @@
 const assert = require("node:assert/strict"),
   { compile, stats, flight, springs, quadratic, collide } = require("./core");
 let checks = 0;
+for (const expression of [
+  "1/0",
+  "1/(1/0)",
+  "atan(1/0)",
+  "sqrt(-1)^0",
+  "1/exp(1000)",
+  "atan(ln(0))",
+  "1/(x-3)",
+]) {
+  assert.ok(Number.isNaN(compile(expression)(3)), expression);
+}
+near(compile("1/(1/x)")(4), 4);
+near(compile("atan(1)", true)(), 45);
 function near(x, y) {
   assert.ok(Math.abs(x - y) < 1e-7 * Math.max(1, Math.abs(y)), x + " ≠ " + y);
   checks++;
