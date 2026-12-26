@@ -1,5 +1,11 @@
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
+const fs = require("node:fs");
+assert.deepEqual(
+  fs.readFileSync("index.html"),
+  fs.readFileSync("Arclumea.html"),
+  "Rebuild both entry points before deployment",
+);
 (async () => {
   let browser = await chromium.launch({ channel: "chrome" });
   try {
