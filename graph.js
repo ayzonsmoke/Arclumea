@@ -9,7 +9,7 @@ function graph() {
       .join("") +
     `<div class="row"><button class="outline" id="trig">RADIANS</button><button class="outline" id="demo">Try waves</button></div><p>Use ^ for powers, pi, e, sqrt(x), abs(x), ln(x), log(x) or trig functions.</p><label>Trace at x<input type="number" step="any" class="field" id="trace" value="0"></label><div id="readout"></div><label class="row"><input type="checkbox" id="calculus"> Calculus on f(x)</label><div hidden id="bounds"><p>Signed integral bounds</p><div class="row"><input class="field" style="flex:1" aria-label="Lower limit" id="lo" type="number" value="0" step="any"><input class="field" style="flex:1" aria-label="Upper limit" id="hi" type="number" value="2" step="any"></div><div id="analysis"></div><p>Numerical estimates for smooth functions. Check for gaps or asymptotes first. The tangent uses the trace position.</p></div><div role="alert" id="msg"></div>`;
   $("#results").innerHTML =
-    '<div class="row between"><h3>Plot</h3><div class="row"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset view</button><button id="png">PNG ↓</button></div></div><canvas aria-label="Function graph. Use trace or open the values table for numeric values."></canvas><p>Drag to pan. Tap a point to trace it. Circles on the axis mark estimated sign-changing roots.</p><details><summary>Table of values</summary><div class="scroll"></div></details>';
+    '<div class="row between"><h3>Plot</h3><div class="row"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset view</button><button id="png">PNG ↓</button></div></div><canvas aria-label="Function graph. Use trace or open the values table for numeric values."></canvas><p>Drag to pan. Tap a point to trace it. Circles on the axis mark estimated sign-changing roots.</p><details><summary>Table of values</summary><button class="outline" id="csv">Download CSV</button><small class="muted">Undefined values export as empty cells.</small><div class="scroll"></div></details>';
   let c = $("canvas"),
     ctx = c.getContext("2d"),
     deg = false,
@@ -246,6 +246,25 @@ function graph() {
     draw();
   };
   c.onpointercancel = () => (drag = null);
+  $("#csv").onclick = () => {
+    const lines = Array.from($(".scroll table").rows, (row) =>
+      Array.from(row.cells, (cell) =>
+        cell.textContent === "undefined" ? "" : cell.textContent,
+      ).join(","),
+    );
+    const url = URL.createObjectURL(
+      new Blob([lines.join("\r\n") + "\r\n"], {
+        type: "text/csv;charset=utf-8",
+      }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Arclumea-values.csv";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
   $("#png").onclick = () => {
     let a = document.createElement("a");
     a.download = "Arclumea-graph.png";
