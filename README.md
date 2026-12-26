@@ -1,5 +1,7 @@
 # Arclumea
 
+**[Open Arclumea →](https://ayzonsmoke.github.io/Arclumea/)**
+
 A local STEM toolkit for exploring a model, trying a question and checking your reasoning.
 
 Open **Arclumea.html** in a full browser. There is no account, network request or server. Use the search box (shortcut /) or choose a subject. Bookmark a card to add it to Saved. Bookmarks, theme, calculation history and practice scores are kept in local browser storage when available. Moving the file, clearing browser data or using private browsing can lose that state. No sync.
