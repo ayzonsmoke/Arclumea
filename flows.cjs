@@ -31,6 +31,15 @@ const { chromium } = require("playwright-core"),
     await p.fill(".search input", "chemistry");
     await p.getByRole("button", { name: "Clear filters" }).click();
     assert.equal(await p.locator(".card").count(), 17);
+    await p.keyboard.press("/");
+    await p.keyboard.type("VSEPR");
+    await p.keyboard.press("Enter");
+    await p.waitForSelector("a[href='#practice/shape']");
+    await p.keyboard.press("/");
+    await p.keyboard.type("momentum");
+    assert.equal(await p.innerText(".card h3"), "Collision lab");
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator(".card").count(), 17);
     await p.click('[aria-label="Save Spring lab"]');
     await p.reload();
     await p.click('nav a[href="#saved"]');
