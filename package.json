@@ -1,0 +1,15 @@
+{
+  "name": "arclumea-local",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local STEM tools and numerical helpers",
+  "main": "core.js",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.cjs",
+    "verify": "node build.cjs && node test.cjs && node check.cjs && node flows.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

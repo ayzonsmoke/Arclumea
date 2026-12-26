@@ -1,0 +1,2972 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Arclumea · STEM toolkit</title>
+    <style>
+      * {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #151d36;
+  --sub: #57657d;
+  --paper: white;
+  --bg: #f6f8fc;
+  --bd: #dfe4ee;
+  --accent: #5945da;
+  --soft: #eeeaff;
+  --shadow: 0 2px 4px #13214a06;
+}
+.dark {
+  color-scheme: dark;
+  --ink: #edf2ff;
+  --sub: #b2bdd7;
+  --paper: #19243a;
+  --bg: #10192b;
+  --bd: #344361;
+  --accent: #b1a4ff;
+  --soft: #323157;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+button,
+input,
+select {
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  border: none;
+  min-width: 0;
+}
+button,
+a,
+.row,
+.brand,
+nav,
+.search,
+.bar,
+.filters,
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+button,
+a {
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  justify-content: center;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+button:hover,
+a:hover,
+.on {
+  color: var(--accent);
+  background: var(--soft);
+}
+:focus-visible {
+  outline: 3px solid #9676fc;
+  outline-offset: 2px;
+}
+button svg,
+a svg {
+  flex: none;
+}
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--bd);
+}
+.bar,
+main {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+.bar {
+  height: 76px;
+  gap: 3vw;
+}
+.brand {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  padding: 0;
+}
+.brand:hover {
+  background: none;
+  color: inherit;
+}
+.brand svg {
+  width: 38px;
+}
+nav {
+  gap: 6px;
+}
+nav a {
+  padding: 10px 15px;
+}
+.search {
+  margin-left: auto;
+  color: var(--sub);
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 11px;
+  padding: 8px 12px;
+  width: min(24vw, 290px);
+}
+.search input {
+  width: 100%;
+  outline: none;
+  font-size: 14px;
+}
+.search:focus-within {
+  border-color: var(--accent);
+}
+kbd {
+  font: 13px monospace;
+  border: 1px solid var(--bd);
+  border-radius: 5px;
+  padding: 0 6px;
+  background: var(--paper);
+}
+.round {
+  padding: 10px;
+}
+.bar > .round {
+  margin-left: -2vw;
+}
+main {
+  padding: 28px 0 64px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #111838;
+  color: white;
+  isolation: isolate;
+  padding: 34px 42px;
+  min-height: 254px;
+  display: flex;
+  align-items: center;
+}
+.hero > svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -1;
+}
+.hero h1 {
+  font-size: clamp(32px, 3.4vw, 46px);
+  letter-spacing: -1.8px;
+  line-height: 1.16;
+  margin: 10px 0;
+}
+.hero p {
+  margin: 0 0 22px;
+  color: #d4daf2;
+  font-size: 16px;
+}
+.tag {
+  text-transform: uppercase;
+  letter-spacing: 1.65px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9fede7;
+}
+.hero a {
+  background: #fff;
+  color: #171e40;
+  width: fit-content;
+  gap: 16px;
+  padding: 11px 18px;
+}
+.hero a:hover {
+  background: #affff2;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.55px;
+}
+h1 {
+  font-size: 32px;
+}
+h2 {
+  font-size: 26px;
+}
+h3 {
+  font-size: 18px;
+}
+.row {
+  flex-wrap: wrap;
+}
+.between {
+  justify-content: space-between;
+}
+.tools {
+  margin: 31px 0 20px;
+}
+.filters {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.filters button,
+.outline,
+select,
+.field {
+  border: 1px solid var(--bd);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  padding: 9px 15px;
+  border-radius: 10px;
+}
+.filters button:hover,
+.outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.filters button.active,
+.primary {
+  background: #5d48da;
+  color: white;
+  border-color: #5d48da;
+}
+.primary:hover {
+  background: #4730bb;
+  color: white;
+}
+.switch {
+  display: flex;
+  border: 1px solid var(--bd);
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 3px;
+}
+.switch button {
+  padding: 7px 9px;
+  border-radius: 7px;
+}
+.switch button:not(.on) {
+  color: var(--sub);
+}
+.library {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 21px;
+  margin-top: 21px;
+}
+.card,
+.panel,
+dialog {
+  border-radius: 17px;
+  background: var(--paper);
+  border: 1px solid var(--bd);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  color: var(--ink);
+}
+.card {
+  position: relative;
+  transition: 0.2s;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px #172b5412;
+  border-color: var(--accent);
+}
+.card a {
+  display: block;
+  padding: 0;
+  height: 100%;
+  font-weight: 400;
+}
+.card a:hover {
+  background: none;
+  color: inherit;
+}
+.card a:focus-visible {
+  outline-offset: -4px;
+}
+.art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 134px;
+  background-color: var(--wash);
+  background-image:
+    linear-gradient(#7778a411 1px, transparent 1px),
+    linear-gradient(90deg, #7778a411 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--tone);
+}
+.art svg {
+  height: 94%;
+  width: 100%;
+}
+.copy {
+  padding: 16px 19px 20px;
+}
+.copy small {
+  color: var(--tone);
+  font-weight: 650;
+  font-size: 12px;
+}
+.dark .copy small {
+  color: var(--sub);
+}
+.copy h3 {
+  margin: 5px 0 6px;
+}
+.copy p,
+p,
+.muted {
+  color: var(--sub);
+}
+.card .round {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: var(--paper);
+  padding: 8px;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px #0001;
+}
+.marked svg {
+  fill: var(--accent);
+  color: var(--accent);
+}
+.library.list {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.list a {
+  display: flex;
+  justify-content: start;
+}
+.list .art {
+  width: 22%;
+  height: 120px;
+}
+.list .copy {
+  flex: 1;
+  padding: 10px 50px 10px 10px;
+}
+.panel {
+  padding: 24px;
+  margin-top: 18px;
+}
+.panel h3 {
+  margin-bottom: 14px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.6fr);
+  gap: 18px;
+}
+.field,
+select {
+  width: 100%;
+  padding: 11px 12px;
+  background: var(--bg);
+}
+.field:focus {
+  border-color: var(--accent);
+}
+.exact {
+  width: 90px;
+  color: var(--accent);
+  background: var(--bg);
+  padding: 5px;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  text-align: center;
+}
+.control {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: #6350dc;
+  margin: 12px 0 0;
+  cursor: pointer;
+}
+output,
+.value {
+  color: var(--accent);
+  font-weight: 650;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 15px 0;
+}
+.metrics div,
+.hint {
+  background: var(--bg);
+  padding: 14px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.metrics strong {
+  display: block;
+  font-size: 19px;
+}
+.lab svg {
+  max-height: 360px;
+  display: block;
+}
+.lab {
+  color: var(--accent);
+}
+.hint {
+  margin-top: 14px;
+  line-height: 1.75;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin: 15px 0;
+}
+.keys button {
+  background: var(--bg);
+  padding: 12px 0;
+  font-size: 16px;
+}
+.keys button:hover {
+  background: var(--soft);
+}
+.keys button:last-child {
+  background: #6046da;
+  color: white;
+}
+.big {
+  font-size: 25px;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+.panel p {
+  margin: 9px 0 15px;
+}
+.panel button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+canvas {
+  display: block;
+  touch-action: none;
+  width: 100%;
+  height: 370px;
+  cursor: crosshair;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+}
+.scroll {
+  overflow: auto;
+  max-height: 320px;
+}
+table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+td,
+th {
+  padding: 7px;
+  border-bottom: 1px solid var(--bd);
+}
+dialog {
+  width: min(92%, 490px);
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #10193690;
+}
+.error {
+  color: #cc4254;
+}
+aside {
+  display: none;
+}
+details {
+  margin-top: 16px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.empty {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 42px;
+}
+.empty a {
+  color: var(--accent);
+}
+.q {
+  font-size: 19px;
+  margin: 20px 0;
+}
+.qform {
+  max-width: 760px;
+  margin: auto;
+}
+.qform .field {
+  flex: 1;
+  min-width: 110px;
+}
+.qform .panel {
+  padding: 30px;
+}
+@media (max-width: 1020px) {
+  .library {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+  .bar {
+    gap: 12px;
+  }
+  .bar > .round {
+    margin: 0;
+  }
+  .bar nav a {
+    padding: 10px;
+  }
+  .hero {
+    padding: 26px;
+    min-height: 220px;
+  }
+  .hero p {
+    max-width: 36vw;
+  }
+  .hero h1 {
+    font-size: 32px;
+  }
+  .search {
+    width: 18vw;
+  }
+}
+@media (max-width: 800px) {
+  .library {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .split {
+    display: block;
+  }
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 9px;
+  }
+  .bar nav {
+    order: 4;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .search {
+    width: 34vw;
+  }
+  .hero {
+    min-height: 205px;
+  }
+  .hero h1 {
+    font-size: 28px;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .filters button {
+    padding: 8px 10px;
+  }
+  .panel {
+    padding: 17px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand svg {
+    width: 31px;
+  }
+}
+@media (max-width: 650px) {
+  .hero {
+    min-height: 291px;
+    padding: 21px;
+    align-items: start;
+  }
+  .hero > svg {
+    height: 48%;
+    width: 180%;
+    left: -79%;
+    top: auto;
+    mask-image: linear-gradient(transparent, #000 12%);
+  }
+  .hero p {
+    max-width: 100%;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 5px 0;
+  }
+  .hero a {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .tools {
+    margin: 22px 0 13px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  h2 {
+    font-size: 22px;
+  }
+  .filters {
+    gap: 5px;
+  }
+  .filters button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .filters svg,
+  kbd {
+    display: none;
+  }
+  .card .copy {
+    padding: 12px;
+  }
+  .copy h3 {
+    font-size: 16px;
+  }
+  .copy p {
+    font-size: 13px;
+  }
+  .art {
+    height: 105px;
+  }
+  .art svg {
+    height: 80%;
+    margin-top: 14px;
+  }
+  .card .round {
+    top: 5px;
+    right: 5px;
+    padding: 6px;
+  }
+  .library {
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .search {
+    flex: 1;
+    padding: 8px;
+    gap: 4px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 4px;
+  }
+  .bar nav a {
+    font-size: 13px;
+    gap: 6px;
+    padding: 7px;
+  }
+  .bar > .round {
+    padding: 5px;
+  }
+  main {
+    padding-top: 15px;
+  }
+  .list .art {
+    height: 148px;
+  }
+  .qform .panel {
+    padding: 16px;
+  }
+  .keys button {
+    font-size: 14px;
+  }
+  .row {
+    gap: 6px;
+  }
+  .panel button {
+    padding: 9px;
+  }
+  .field {
+    font-size: 16px;
+  }
+  .library:not(.list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .copy {
+    overflow-wrap: anywhere;
+  }
+}
+@media print {
+  body.printing header,
+  body.printing main,
+  dialog {
+    display: none !important;
+  }
+  body.printing aside {
+    display: block;
+    color: black;
+    background: white;
+  }
+  .sheet {
+    break-after: page;
+  }
+  .sheet section {
+    height: 63mm;
+    border-top: 1px solid #ccc;
+    padding: 15px 0;
+  }
+  .sheet h2 {
+    margin-bottom: 20px;
+  }
+  body {
+    background: white;
+  }
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <header></header>
+    <main></main>
+    <dialog></dialog>
+    <aside></aside>
+    <script>
+      const Arc = (() => {
+  const fmt = (n) =>
+    Number.isFinite(n) ? String(+n.toPrecision(9)) : "undefined";
+  function compile(source, deg = false) {
+    const s = source
+      .toLowerCase()
+      .replaceAll("π", "pi")
+      .replaceAll("²", "^2")
+      .replaceAll("×", "*")
+      .replaceAll("÷", "/")
+      .replaceAll("−", "-")
+      .replace(/^\s*y\s*=/, "");
+    if (s.length > 300) throw Error("Keep expressions under 300 characters.");
+    const tokens =
+      s.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[a-z]+|[^\s]/g) || [];
+    const k = deg ? Math.PI / 180 : 1;
+    const snap = (x, f) =>
+      Number.isInteger(x / (deg ? 90 : Math.PI / 2)) && Math.abs(x) < 1e12
+        ? Math.round(f(x * k))
+        : f(x * k);
+    const funcs = {
+      sin: (x) => snap(x, Math.sin),
+      cos: (x) => snap(x, Math.cos),
+      tan: (x) => (Math.abs(Math.cos(x * k)) < 1e-14 ? NaN : Math.tan(x * k)),
+      asin: (x) => Math.asin(x) / k,
+      acos: (x) => Math.acos(x) / k,
+      atan: (x) => Math.atan(x) / k,
+      ln: Math.log,
+      log: Math.log10,
+      sqrt: Math.sqrt,
+      abs: Math.abs,
+      exp: Math.exp,
+      cbrt: Math.cbrt,
+      floor: Math.floor,
+      ceil: Math.ceil,
+    };
+    let i = 0;
+    function read(min = 0) {
+      let t = tokens[i++],
+        f;
+      if (!t) throw Error("Enter a complete expression.");
+      if (t === "-" || t === "+") {
+        let a = read(3);
+        f = (x) => (t === "-" ? -a(x) : a(x));
+      } else if (t === "(" || Object.hasOwn(funcs, t)) {
+        if (t !== "(" && tokens[i++] !== "(")
+          throw Error("Use brackets, e.g. sin(30).");
+        const a = read();
+        if (tokens[i++] !== ")") throw Error("Missing closing bracket.");
+        f = t === "(" ? a : (x) => funcs[t](a(x));
+      } else if (t === "x") f = (x) => x;
+      else if (t === "pi") f = () => Math.PI;
+      else if (t === "e") f = () => Math.E;
+      else if (!isNaN(+t)) f = () => +t;
+      else throw Error("Unexpected " + t);
+      while (i < tokens.length) {
+        let op = tokens[i],
+          implicit = /^[a-z(]/.test(op);
+        if (implicit) op = "*";
+        const p =
+          op === "!"
+            ? 5
+            : op === "^"
+              ? 4
+              : ["*", "/"].includes(op)
+                ? 2
+                : ["+", "-"].includes(op)
+                  ? 1
+                  : 0;
+        if (p <= min) break;
+
+        if (!implicit) i++;
+        const a = f;
+        if (op === "!") {
+          f = (x) => {
+            let n = a(x),
+              v = 1;
+            if (!Number.isInteger(n) || n < 0 || n > 170) return NaN;
+            while (n > 1) v *= n--;
+            return v;
+          };
+          continue;
+        }
+        const b = read(op === "^" ? 3 : p);
+        f = (x) =>
+          op === "+"
+            ? a(x) + b(x)
+            : op === "-"
+              ? a(x) - b(x)
+              : op === "*"
+                ? a(x) * b(x)
+                : op === "/"
+                  ? a(x) / b(x)
+                  : a(x) ** b(x);
+      }
+      return f;
+    }
+    const f = read();
+    if (i !== tokens.length) throw Error("Check brackets and operators.");
+    return f;
+  }
+  function flight(v, a, g) {
+    const u = v * Math.cos((a * Math.PI) / 180),
+      w = v * Math.sin((a * Math.PI) / 180),
+      time = (2 * w) / g;
+    return {
+      time,
+      h: (w * w) / (2 * g),
+      r: u * time,
+      at: (t) => [u * t, w * t - (g * t * t) / 2],
+    };
+  }
+  function springs(k, j, mode) {
+    return [(k * j) / (k + j), k + j, (k * 2 * j) / (k + 2 * j)][mode];
+  }
+  function collide(a, b, u, v, e) {
+    const p = a * u + b * v;
+    return [(p - b * e * (u - v)) / (a + b), (p + a * e * (u - v)) / (a + b)];
+  }
+  function quadratic(a, b, c) {
+    if (!a) throw Error("a must be non-zero.");
+    let d = b * b - 4 * a * c,
+      h = -b / (2 * a),
+      q = -(b + Math.sign(b || 1) * Math.sqrt(d)) / 2;
+    return {
+      d,
+      h,
+      k: -d / (4 * a),
+      roots: d < 0 ? [] : d === 0 ? [h] : [q / a, c / q].sort((x, y) => x - y),
+    };
+  }
+  function stats(x) {
+    const a = x.slice().sort((a, b) => a - b),
+      n = a.length,
+      mean = a.reduce((a, b) => a + b, 0) / n;
+    return {
+      mean,
+      median: (a[n >> 1] + a[(n - 1) >> 1]) / 2,
+      sd: Math.sqrt(a.reduce((s, x) => s + (x - mean) ** 2, 0) / n),
+    };
+  }
+  function derivative(f, x) {
+    let h = 1e-5 * Math.max(1, Math.abs(x)),
+      a = (f(x) - f(x - h)) / h,
+      b = (f(x + h) - f(x)) / h;
+    if (
+      !Number.isFinite(a + b) ||
+      Math.abs(a - b) > 0.001 * Math.max(1, Math.abs(a), Math.abs(b))
+    )
+      return NaN;
+    return (a + b) / 2;
+  }
+  function integral(f, a, b) {
+    if (!Number.isFinite(a + b)) return NaN;
+    function sum(n) {
+      let h = (b - a) / n,
+        total = f(a) + f(b);
+      for (let i = 1; i < n; i++) total += (i % 2 ? 4 : 2) * f(a + i * h);
+      return (total * h) / 3;
+    }
+    let p = sum(500),
+      q = sum(1018);
+    return Math.abs(p - q) < 1e-6 * Math.max(1, Math.abs(q)) ? q : NaN;
+  }
+  return {
+    derivative,
+    integral,
+    fmt,
+    compile,
+    flight,
+    springs,
+    collide,
+    quadratic,
+    stats,
+  };
+})();
+if (typeof module !== "undefined") module.exports = Arc;
+
+const paths = {
+  bio: "M6 2C6 13 18 11 18 22M18 2C18 13 6 11 6 22M7 5h10M7 19h10",
+  sort: "M4 18v-4m5 4V9m5 9V6m5 12V3",
+  market: "M3 4v17h18M6 15l6-7 4 3 5-8",
+  home: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  book: "M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-4-2-10 1v14",
+  save: "M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",
+  moon: "M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z",
+  sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
+  arrow: "M4 12h16m-6-6 6 6-6 6",
+  list: "M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12",
+  math: "M3 13h3l3 7 5-16h8m-7 8 6 7m0-7-6 7",
+  chem: "M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8",
+  phys: "M20 4C24 8 8 24 4 20S16 0 20 4ZM4 4C8 0 24 16 20 20S0 8 4 4ZM12 11v2",
+  back: "M20 12H4m6-6-6 6 6 6",
+  spark: "M10 3Q10 12 2 13Q10 13 10 22Q11 13 18 13Q10 12 10 3ZM19 2v6m-3-3h6",
+  close: "M5 5l14 14m0-14L5 19",
+  check: "M4 12l5 5L20 6",
+  print: "M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z",
+};
+const icon = (id, w = 19) =>
+  `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[id]}"/></svg>`;
+const seq = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+const line = (d, c = "currentColor", w = 2, more = "") =>
+  `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const dot = (x, y, r, c = "currentColor", extra = "") =>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${extra}/>`;
+const label = (x, y, t, size = 13, c = "currentColor") =>
+  `<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${size}">${t}</text>`;
+const svg = (body, w = 400, h = 240, extra = "") =>
+  `<svg viewBox="0 0 ${w} ${h}" width="100%" ${extra}>${body}</svg>`;
+function scenery() {
+  let seed = 38,
+    r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let sky = `<defs><linearGradient id="sky" x2="0.25" y2="1"><stop stop-color="#151d49"/><stop offset=".56" stop-color="#454c96"/><stop offset=".82" stop-color="#bd93c7"/><stop offset="1" stop-color="#f9b79c"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffdf99"/><stop offset="1" stop-color="#ffbb71" stop-opacity="0"/></radialGradient><linearGradient id="fade"><stop stop-color="#101837"/><stop offset=".28" stop-color="#121a3c" stop-opacity=".98"/><stop offset=".62" stop-color="#151945" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="260" fill="url(#sky)"/>`;
+  sky += seq(155, () =>
+    dot(
+      350 + r() * 850,
+      r() * 165,
+      0.35 + r() * 0.96,
+      "#fff",
+      `opacity="${0.26 + r() * 0.7}"`,
+    ),
+  );
+  sky += seq(
+    6,
+    (i) =>
+      `<path transform="translate(${470 + r() * 700} ${12 + r() * 120})" fill="#fff" d="M0 -5L1 -1L5 0L1 1L0 5L-1 1L-5 0L-1 -1Z"/>`,
+  );
+  sky += seq(
+    18,
+    (i) =>
+      `<ellipse cx="${500 + r() * 710}" cy="${112 + r() * 70}" rx="${20 + r() * 95}" ry="${0.5 + r() * 3}" fill="#fed1de" opacity=".18"/>`,
+  );
+  for (let [j, c] of [
+    "#8176ad",
+    "#514f8d",
+    "#333869",
+    "#202755",
+    "#131c40",
+  ].entries()) {
+    let y = 154 + 22 * j;
+    let pts = Array.from({ length: 31 }, (_, i) => [
+      40 * i,
+      y +
+        20 * Math.sin(i * 0.55 + j * 3) -
+        r() * 26 +
+        (j < 3 ? 0 : 19) -
+        Math.max(0, i - 26) * 12,
+    ]);
+    let d = "M" + pts.join(" L");
+    sky += '<path fill="' + c + '" d="' + d + 'V270H0Z"/>';
+    if (j < 3)
+      sky += pts
+        .slice(1, -1)
+        .map(([x, b], i) =>
+          b < pts[i][1]
+            ? `<path fill="#c1b1e5" opacity=".16" d="M${x} ${b}L${x - 40} ${pts[i][1]}l-24 30Z"/>`
+            : "",
+        )
+        .join("");
+    if (j >= 2)
+      sky += seq(420, (i) => {
+        let x = 400 + r() * 799,
+          l = Math.floor(x / 40),
+          b = pts[l][1] + (pts[l + 1][1] - pts[l][1]) * (x / 40 - l) + 4,
+          h = 5 + r() ** 3 * (j === 4 ? 54 : 20);
+        return `<path transform="translate(${x} ${b}) scale(${h / 30})" fill="${c}" d="M0 -30L-4 -16H-2L-6 -9H-3L-8 0H8L3 -9H6L2 -16H4Z"/>`;
+      });
+  }
+  sky +=
+    '<rect width="1200" height="260" fill="url(#fade)"/><path fill="#111937" d="M425 260L512 208H624L653 254H1023L1052 208H1150L1200 260Z"/>';
+  sky +=
+    line(
+      "M570 205Q817 -135 1064 205",
+      "#ffdc99",
+      2.5,
+      'stroke-dasharray="6 7"',
+    ) +
+    line("M570 205H1064M817 35V205", "#ffffff62", 1, 'stroke-dasharray="4 5"');
+  sky +=
+    line("M610 205A40 40 0 0 0 594 173", "#80ebeb") +
+    label(621, 188, "θ", 18, "#a5ffff") +
+    line("M570 205l60 -83m-17 7 17-7-1 18", "#75f4ef", 3) +
+    label(601, 119, "v₀", 19, "#a5ffff");
+  sky +=
+    dot(570, 205, 6, "white") +
+    dot(817, 35, 38, "url(#glow)") +
+    dot(817, 35, 10, "#ffc069", 'stroke="#fff4be" stroke-width="3"') +
+    dot(1064, 205, 5, "#ffda97") +
+    line("M1064 203V163", "white") +
+    '<path d="M1065 163l27 8-27 9Z" fill="#ff9772"/>';
+  return svg(sky, 1200, 260, 'preserveAspectRatio="none"');
+}
+const coil = (x, y, h) =>
+  line(
+    "M" +
+      x +
+      " " +
+      y +
+      "v8" +
+      seq(14, (i) => "l" + (i % 2 ? -23 : 23) + " " + (h - 16) / 15) +
+      "l0 " +
+      (h - 16) / 15 +
+      "v8",
+    "currentColor",
+    3,
+  );
+function molecule(n = 2) {
+  let points = [
+    [],
+    [
+      [136, 94],
+      [264, 94],
+    ],
+    [
+      [155, 125],
+      [245, 125],
+    ],
+    [
+      [138, 112],
+      [200, 137],
+      [262, 112],
+    ],
+    [
+      [160, 42],
+      [247, 46],
+      [156, 130],
+      [247, 125],
+    ],
+  ][n];
+  let ball = (x, y, r, c) =>
+    dot(x, y, r, c) + dot(x, y, r, "url(#ball" + n + ")");
+  return (
+    `<defs><radialGradient id="ball${n}" cx=".32" cy=".24" r=".8"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#4c2130" stop-opacity=".36"/></radialGradient></defs>` +
+    points
+      .map(
+        ([x, y]) =>
+          line("M200 84L" + x + " " + y, "#957e76", 11) +
+          line("M200 81L" + x + " " + (y - 3), "#fff6ec", 4),
+      )
+      .join("") +
+    ball(200, 84, 31, ["", "#444664", "#f55a36", "#4472e1", "#384256"][n]) +
+    points
+      .map(([x, y]) => ball(x, y, 18, n === 1 ? "#ed6244" : "#fff9ee"))
+      .join("")
+  );
+}
+function art(id) {
+  let axes = line("M58 60H222M140 8V112", "currentColor", 1, 'opacity=".5"');
+  let b = {
+    inherit:
+      line(
+        "M102 12C102 60 178 60 178 108M178 12C178 60 102 60 102 108",
+        "currentColor",
+        4,
+      ) + line("M108 22H172M117 36H163M108 98H172M117 84H163"),
+    sort: seq(6, (i) =>
+      line(
+        "M" + (85 + 22 * i) + " 96v-" + [30, 61, 44, 72, 16, 49][i],
+        i === 2 ? "#f29a44" : "currentColor",
+        14,
+      ),
+    ),
+    market:
+      line("M75 16V98H210") +
+      line("M90 87L197 18", "currentColor", 4) +
+      line("M90 18L197 87", "#19968d", 4) +
+      dot(143, 52, 6),
+    graph:
+      axes +
+      line("M53 91C99 91 100 -22 145 60S200 66 227 29", "currentColor", 4) +
+      dot(111, 29, 5) +
+      dot(176, 99, 5),
+    spring:
+      line("M101 12H179", "currentColor", 5) +
+      coil(128, 13, 63) +
+      '<rect x="119" y="74" width="42" height="32" rx="6" fill="currentColor"/>' +
+      label(140, 95, "m", 16, "white") +
+      line("M187 32v54m-6-8 6 8 6-8", "currentColor", 2),
+    shape:
+      '<g transform="translate(-43 -28) scale(.92)">' + molecule(2) + "</g>",
+    calc:
+      '<g transform="rotate(-12 140 60)"><rect x="106" y="14" width="68" height="92" rx="10" fill="currentColor"/><rect x="114" y="22" width="52" height="22" rx="4" fill="#edfaff"/>' +
+      label(146, 39, "123", 16) +
+      seq(
+        12,
+        (i) =>
+          `<rect x="${115 + (i % 3) * 18}" y="${51 + Math.floor(i / 3) * 13}" rx="2" width="13" height="9" fill="${i === 11 ? "#ffbd60" : "white"}"/>`,
+      ) +
+      "</g>",
+    unit:
+      axes +
+      dot(140, 60, 44, "none", 'stroke="currentColor" stroke-width="3"') +
+      line("M140 60L171 29V60M159 60A19 19 0 0 0 153 47") +
+      dot(171, 29, 5),
+    vector:
+      line(
+        "M85 95L135 28L207 56M134 42L135 28L122 34M196 44L207 56L191 59",
+        "currentColor",
+        4,
+      ) +
+      line("M85 95L207 56", "currentColor", 3, 'stroke-dasharray="5 6"') +
+      dot(85, 95, 5),
+    quad:
+      axes +
+      line("M76 9Q140 189 204 9", "currentColor", 4) +
+      dot(98, 60, 5) +
+      dot(182, 60, 5),
+    stats: seq(
+      7,
+      (i) =>
+        `<rect x="${72 + 20 * i}" y="${100 - [15, 35, 57, 82, 65, 36, 19][i]}" width="16" height="${[15, 35, 57, 82, 65, 36, 19][i]}" rx="3" fill="currentColor" opacity="${0.45 + i * 0.08}"/>`,
+    ),
+    flight:
+      line(
+        "M54 96Q140 -52 226 96",
+        "currentColor",
+        3,
+        'stroke-dasharray="5 6"',
+      ) +
+      dot(140, 22, 10) +
+      line("M49 98H231"),
+    slope:
+      line("M75 100H205V22Z", "currentColor", 4) +
+      '<rect transform="rotate(-31 140 60)" x="120" y="19" width="40" height="40" rx="4" fill="currentColor"/>',
+    collision:
+      dot(103, 60, 28) +
+      dot(178, 60, 21) +
+      line(
+        "M40 60H66M55 50l11 10-11 10M235 60H209m10-10-10 10 10 10",
+        "currentColor",
+        3,
+      ),
+    moles:
+      '<path d="M120 15h40m-34 0v32l-31 51q-3 6 4 6h82q7 0 4-6l-31-51V15" fill="none" stroke="currentColor" stroke-width="4"/><path d="M120 67q11-6 40 0l18 31h-76Z" fill="currentColor"/>' +
+      dot(139, 49, 4) +
+      dot(145, 31, 3),
+    atom:
+      seq(
+        3,
+        (i) =>
+          `<ellipse transform="rotate(${60 * i} 140 60)" cx="140" cy="60" rx="56" ry="21" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+      ) +
+      dot(140, 60, 9) +
+      dot(196, 60, 5),
+    gas:
+      line("M100 25V103H180V25M100 39H180M140 39V9", "currentColor", 5) +
+      seq(9, (i) => dot(116 + (i % 3) * 23, 51 + Math.floor(i / 3) * 19, 5)),
+  }[id];
+  return svg(b, 280, 120);
+}
+
+const $ = (s) => document.querySelector(s),
+  main = $("main"),
+  { fmt, compile, flight, springs, collide, quadratic, stats } = Arc;
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const subjects = [
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "Computer Science",
+    "Economics",
+  ],
+  tones = [
+    ["#6a46dc", "#ece7ff"],
+    ["#087f77", "#d9f6ef"],
+    ["#c4521a", "#ffead9"],
+    ["#2863d0", "#e0edff"],
+    ["#bb387a", "#fce3f0"],
+  ];
+const tools = [
+  [
+    "graph",
+    "Graphing calculator",
+    0,
+    "Plot functions, trace curves and compare values.",
+    0,
+  ],
+  [
+    "spring",
+    "Spring lab",
+    1,
+    "Connect springs and measure how far they stretch.",
+    1,
+  ],
+  [
+    "shape",
+    "Molecular shapes",
+    2,
+    "Explore bond angles and lone pairs in 3D.",
+    2,
+  ],
+  [
+    "calc",
+    "Scientific calculator",
+    0,
+    "Calculate with powers, logs and trigonometry.",
+    3,
+  ],
+  [
+    "flight",
+    "Projectile motion",
+    1,
+    "Launch a projectile and track its flight.",
+    3,
+  ],
+  ["unit", "Unit circle", 0, "Connect angles to sine, cosine and tangent.", 4],
+  [
+    "moles",
+    "Mole calculator",
+    2,
+    "Convert mass to moles and concentration.",
+    1,
+  ],
+  [
+    "vector",
+    "Vector addition",
+    0,
+    "Add vectors and resolve their components.",
+    0,
+  ],
+  [
+    "slope",
+    "Inclined planes",
+    1,
+    "Resolve forces and investigate friction.",
+    2,
+  ],
+  [
+    "atom",
+    "Isotope abundance",
+    2,
+    "Find relative atomic mass from two isotopes.",
+    0,
+  ],
+  [
+    "quad",
+    "Quadratic explorer",
+    0,
+    "Find roots, the vertex and the discriminant.",
+    3,
+  ],
+  ["collision", "Collision lab", 1, "Compare momentum and kinetic energy.", 4],
+  ["gas", "Ideal gases", 2, "Investigate pressure, volume and temperature.", 1],
+  ["stats", "Statistics", 0, "Summarise data and inspect its distribution.", 0],
+  [
+    "inherit",
+    "Genetic crosses",
+    3,
+    "Predict inheritance with a Punnett square.",
+    1,
+  ],
+  ["sort", "Sorting visualiser", 4, "Step through comparisons and swaps.", 3],
+  [
+    "market",
+    "Supply and demand",
+    5,
+    "Shift curves and find market equilibrium.",
+    4,
+  ],
+];
+const get = (id) => tools.find((t) => t[0] === id);
+function read(k, d) {
+  try {
+    return JSON.parse(localStorage.getItem("arclumea." + k)) ?? d;
+  } catch {
+    return d;
+  }
+}
+function save(k, v) {
+  try {
+    localStorage.setItem("arclumea." + k, JSON.stringify(v));
+  } catch {
+    $("header").title = "Storage unavailable. This session only.";
+  }
+}
+let saved = read("saved", []),
+  dark = read("dark", false),
+  list = read("list", false),
+  score = read("score", {}),
+  filter = -1,
+  query = "",
+  frame,
+  observer;
+const bookmark = (id) =>
+  `<button class="round ${saved.includes(id) ? "marked" : ""}" aria-label="${saved.includes(id) ? "Unsave" : "Save"} ${get(id)[1]}" aria-pressed="${saved.includes(id)}" onclick="mark('${id}',this)">${icon("save", 18)}</button>`;
+function mark(id, el) {
+  saved = saved.includes(id) ? saved.filter((x) => x !== id) : [...saved, id];
+  save("saved", saved);
+  if (location.hash === "#saved") cards();
+  else el.outerHTML = bookmark(id);
+}
+function header(route) {
+  document.body.classList.toggle("dark", dark);
+  $("header").innerHTML =
+    `<div class="bar"><a class="brand" href="#home" onclick="clearSearch()">${svg('<path d="M2 33L17 4Q20 -1 23 4L38 33H29L20 15L11 33Z" fill="#6751ee"/><path d="M2 33Q12 19 33 18L36 24Q17 22 11 33Z" fill="#24b5aa"/>', 40, 37)}Arclumea</a><nav>${[
+      ["home", "Toolkit", "home"],
+      ["practice", "Practice", "book"],
+      ["saved", "Saved", "save"],
+    ]
+      .map(
+        ([k, n, i]) =>
+          `<a href="#${k}" onclick="clearSearch()" class="${route === k ? "on" : ""}">${icon(i, 18)}${n}</a>`,
+      )
+      .join(
+        "",
+      )}</nav><label class="search">${icon("search", 18)}<input type="search" aria-label="Search tools" placeholder="Search tools…" value="${esc(query)}"><kbd>/</kbd></label><button class="round" aria-label="Toggle theme" onclick="theme()">${icon(dark ? "sun" : "moon", 21)}</button></div>`;
+  $(".search input").oninput = (e) => {
+    query = e.target.value;
+    filter = -1;
+    if (!["home", "saved"].includes(route)) {
+      history.pushState(null, "", "#home");
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.onresize = null;
+      header("home");
+      $(".search input").focus();
+    }
+    home();
+  };
+}
+function clearSearch() {
+  query = "";
+  filter = -1;
+  if (["#home", "#saved", ""].includes(location.hash)) {
+    $(".search input").value = "";
+    home();
+  }
+}
+function theme() {
+  dark = !dark;
+  save("dark", dark);
+  header(location.hash.slice(1).split("/")[0] || "home");
+  window.dispatchEvent(new Event("resize"));
+}
+function home() {
+  let fav = location.hash === "#saved";
+  main.innerHTML =
+    (!fav && !query
+      ? `<div class="hero">${scenery()}<div><div class="tag">${icon("spark", 17)} Featured lab</div><h1>Projectile motion</h1><p>Change the angle, launch and trace the flight.</p><a href="#flight">Open lab ${icon("arrow", 18)}</a></div></div>`
+      : "") +
+    `<div class="row between tools"><h2>${query ? "Search results" : fav ? "Saved tools" : "Explore tools"}</h2><div class="switch">${["home", "list"].map((x, i) => `<button aria-label="${i ? "List" : "Grid"} view" class="${+list === i ? "on" : ""}" onclick="list=!!${i};save('list',list);home()">${icon(x, 17)}</button>`).join("")}</div></div><div class="filters">${["All tools", ...subjects].map((s, i) => `<button onclick="filter=${i - 1};home()" class="${filter === i - 1 ? "active" : ""}">${icon(["home", "math", "phys", "chem", "bio", "sort", "market"][i], 16)}${s}</button>`).join("")}</div><div class="library ${list ? "list" : ""}"></div>`;
+  cards();
+}
+function cards() {
+  $(".library").innerHTML =
+    tools
+      .filter(
+        ([id, n, s, d]) =>
+          (location.hash !== "#saved" || saved.includes(id)) &&
+          (filter === -1 || filter === s) &&
+          [id, n, subjects[s], d]
+            .join(" ")
+            .toLowerCase()
+            .includes(query.trim().toLowerCase()),
+      )
+      .map(
+        ([id, n, s, d, t]) =>
+          `<article class="card" style="--tone:${tones[t][0]};--wash:${tones[t][1]}"><a href="#${id}"><div class="art" aria-hidden="true">${art(id)}</div><div class="copy"><small>${subjects[s]}</small><h3>${n}</h3><p>${d}</p></div></a>${bookmark(id)}</article>`,
+      )
+      .join("") ||
+    '<div class="empty"><h3>No tools here yet</h3><p>Use the bookmark button on any tool to keep it in Saved.</p><a href="#home" onclick="clearSearch()">Explore all tools</a></div>';
+}
+function route() {
+  cancelAnimationFrame(frame);
+  observer?.disconnect();
+  window.onresize = null;
+  let [id, topic] = location.hash.slice(1).split("/");
+  id = id || "home";
+  if (get(id) || id === "practice") query = "";
+  header(id);
+  scrollTo(0, 0);
+  document.title =
+    (get(id)?.[1] ||
+      { practice: "Practice", saved: "Saved" }[id] ||
+      "STEM toolkit") + " · Arclumea";
+  if (id === "practice") return practice(get(topic) ? topic : "graph");
+  if (!get(id)) return home();
+  main.innerHTML = `<div class="row between"><a href="#home">${icon("back")} Toolkit</a><div class="row">${bookmark(id)}<a class="primary" href="#practice/${id}">${icon("book")} Practise</a></div></div><h1 style="margin:18px 0 4px">${get(id)[1]}</h1><p>${get(id)[3]}</p><div class="split"><div class="panel" id="inputs"></div><div class="panel" id="results"></div></div>`;
+  if (id === "calc") calculator();
+  else if (id === "graph") graph();
+  else if (["inherit", "sort", "market"].includes(id)) more(id);
+  else lab(id);
+}
+window.onhashchange = route;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && !["INPUT", "SELECT"].includes(e.target.tagName)) {
+    e.preventDefault();
+    $(".search input").focus();
+  }
+});
+const metrics = (rows) =>
+  '<div class="metrics">' +
+  rows
+    .map(
+      ([n, v]) =>
+        `<div><small class="muted">${n}</small><strong>${v}</strong></div>`,
+    )
+    .join("") +
+  "</div>";
+const hint = (s) => '<div class="hint">' + s + "</div>";
+function calculator() {
+  let log = read("history", []),
+    deg = read("deg", true);
+  $("#inputs").innerHTML =
+    `<div class="row between"><h3>Expression</h3><button id="deg" class="on"></button></div><input class="field" aria-label="Expression" id="expr" placeholder="e.g. sin(30) + 2^3"><div class="big value" id="answer" aria-live="polite">0</div><div class="keys">${["sin", "cos", "tan", "π", "AC", "asin", "acos", "atan", "!", "⌫", "ln", "log", "sqrt", "^", "÷", "7", "8", "9", "(", ")", "4", "5", "6", "×", "−", "1", "2", "3", "²", "+", "0", ".", "e", "Ans", "="].map((k) => "<button>" + k + "</button>").join("")}</div><p>log uses base 10. ln uses base e. Press Enter to save a result.</p>`;
+  const input = $("#expr");
+  function historyView() {
+    $("#results").innerHTML =
+      '<div class="row between"><h3>Calculation history</h3><button id="clear">Clear</button></div>' +
+      (log
+        .map(
+          ([q, a, d], i) =>
+            `<button data-i="${i}" style="text-align:left;display:block;width:100%">${esc(q)} = ${esc(a)} <small class="muted">${d ? "DEG" : "RAD"}</small></button>`,
+        )
+        .join("") ||
+        "<p>Saved calculations appear here. Select one to use it again.</p>") +
+      hint(
+        "Try <b>sin(30)² + cos(30)²</b>. The answer stays at 1 because the two values are coordinates on the unit circle.",
+      ) +
+      '<a href="#unit">Explore the unit circle →</a>';
+    $("#clear").onclick = () => {
+      log = [];
+      save("history", log);
+      historyView();
+    };
+    document.querySelectorAll("[data-i]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          [input.value, , deg] = log[b.dataset.i];
+          update();
+          input.focus();
+        }),
+    );
+  }
+  function update(commit = false) {
+    $("#deg").textContent = deg ? "DEG" : "RAD";
+    let q = input.value.trim();
+    try {
+      let a = q ? compile(q, deg)() : 0;
+      if (!Number.isFinite(a)) throw Error("Outside the real-number range.");
+      $("#answer").textContent = fmt(a);
+      if (commit === true && q) {
+        log.unshift([q, a, deg]);
+        log = log.slice(0, 25);
+        save("history", log);
+        historyView();
+        input.select();
+      }
+    } catch (e) {
+      $("#answer").textContent = commit === true ? e.message : "…";
+    }
+  }
+  $("#deg").onclick = () => {
+    deg = !deg;
+    save("deg", deg);
+    update();
+  };
+  input.oninput = update;
+  input.onkeydown = (e) => {
+    if (e.key === "Enter") update(true);
+  };
+  $(".keys").onclick = (e) => {
+    if (e.target.tagName !== "BUTTON") return;
+    let k = e.target.textContent,
+      i = input.selectionStart,
+      j = input.selectionEnd;
+    if (k === "=") return update(true);
+    if (k === "AC") input.value = "";
+    else
+      input.setRangeText(
+        k === "⌫"
+          ? ""
+          : k === "Ans"
+            ? "(" + (log[0]?.[1] ?? 0) + ")"
+            : k === "ln" || k.length > 2
+              ? k + "("
+              : k,
+        k === "⌫" && i === j ? Math.max(0, i - 1) : i,
+        j,
+        "end",
+      );
+    input.focus();
+    update();
+  };
+  historyView();
+  update();
+}
+
+function graph() {
+  $("#inputs").innerHTML =
+    "<h3>Functions</h3>" +
+    ["x² − 4", "x + 2", ""]
+      .map(
+        (v, i) =>
+          `<label class="control" style="color:${["#8261f4", "#119e91", "#df7041"][i]}">${"fgh"[i]}(x)<input class="field" id="f${i}" value="${v}" placeholder="e.g. sin(x)"></label>`,
+      )
+      .join("") +
+    `<div class="row"><button class="outline" id="trig">RADIANS</button><button class="outline" id="demo">Try waves</button></div><p>Use ^ for powers, pi, e, sqrt(x), abs(x), ln(x), log(x) or trig functions.</p><label>Trace at x<input type="number" step="any" class="field" id="trace" value="0"></label><div id="readout"></div><label class="row"><input type="checkbox" id="calculus"> Calculus on f(x)</label><div hidden id="bounds"><p>Signed integral bounds</p><div class="row"><input class="field" style="flex:1" aria-label="Lower limit" id="lo" type="number" value="0" step="any"><input class="field" style="flex:1" aria-label="Upper limit" id="hi" type="number" value="2" step="any"></div><div id="analysis"></div><p>Numerical estimates for smooth functions. Check for gaps or asymptotes first. The tangent uses the trace position.</p></div><div role="alert" id="msg"></div>`;
+  $("#results").innerHTML =
+    '<div class="row between"><h3>Plot</h3><div class="row"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset view</button><button id="png">PNG ↓</button></div></div><canvas aria-label="Function graph. Use trace or open the values table for numeric values."></canvas><p>Drag to pan. Tap a point to trace it. Circles on the axis mark estimated sign-changing roots.</p><details><summary>Table of values</summary><div class="scroll"></div></details>';
+  let c = $("canvas"),
+    ctx = c.getContext("2d"),
+    deg = false,
+    z = 38,
+    cx = 0,
+    cy = 0,
+    drag,
+    functions = [],
+    colors = ["#8860ff", "#0baa98", "#e97d42"];
+  function update() {
+    let errors = [];
+    functions = [0, 1, 2].map((i) => {
+      const s = $("#f" + i).value.trim();
+      try {
+        return s ? compile(s, deg) : null;
+      } catch (e) {
+        errors.push("fgh"[i] + " • " + e.message);
+        return null;
+      }
+    });
+    $("#msg").textContent = errors.join(" · ");
+    draw();
+  }
+  function draw() {
+    const w = c.clientWidth,
+      h = c.clientHeight;
+    if (!w) return;
+    c.width = w * 2;
+    c.height = h * 2;
+    ctx.scale(2, 2);
+    ctx.fillStyle = dark ? "#19243a" : "white";
+    ctx.fillRect(0, 0, w, h);
+    const X = (x) => w / 2 + (x - cx) * z,
+      Y = (y) => h / 2 - (y - cy) * z,
+      x0 = cx - w / (2 * z),
+      step = 2 ** Math.ceil(Math.log2(34 / z));
+    function stroke(x, y, a, b, col, l = 1) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = l;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(a, b);
+      ctx.stroke();
+    }
+    ctx.font = "12px Segoe UI";
+    ctx.fillStyle = dark ? "#cdd7e7" : "#54637a";
+    for (let d of [0, 1]) {
+      let start = d ? cy - h / (2 * z) : x0,
+        end = start + (d ? h : w) / z;
+      for (let n = Math.ceil(start / step) * step; n <= end; n += step) {
+        let col = n ? (dark ? "#303c55" : "#e6eaf3") : "#8994a8",
+          x = X(n),
+          y = Y(n);
+        if (d) {
+          stroke(0, y, w, y, col);
+          if (n)
+            ctx.fillText(
+              fmt(n),
+              Math.min(w - 35, Math.max(4, X(0) + 4)),
+              y - 4,
+            );
+        } else {
+          stroke(x, 0, x, h, col);
+          ctx.fillText(fmt(n), x + 3, Math.min(h - 5, Math.max(15, Y(0) + 15)));
+        }
+      }
+    }
+    let t = +$("#trace").value,
+      rows = [];
+    stroke(X(t), 0, X(t), h, "#9e97dc");
+    let f = functions[0];
+    $("#bounds").hidden = !$("#calculus").checked;
+    if (!$("#bounds").hidden) {
+      let a = $("#lo").valueAsNumber,
+        b = $("#hi").valueAsNumber;
+      if (f && Number.isFinite(a + b + t) && $("#trace").value) {
+        let m = Arc.derivative(f, t),
+          I = Arc.integral(f, a, b);
+        if (Number.isFinite(I)) {
+          for (let j = 0; j < w; j++) {
+            let x = x0 + j / z;
+            if (x >= Math.min(a, b) && x <= Math.max(a, b))
+              stroke(
+                j,
+                Y(0),
+                j,
+                Y(f(x)),
+                f(x) > 0 ? "#8b72fa33" : "#ff993c44",
+                1.2,
+              );
+          }
+        }
+        if (Number.isFinite(m)) {
+          ctx.setLineDash([6, 4]);
+          stroke(
+            0,
+            Y(f(t) + m * (x0 - t)),
+            w,
+            Y(f(t) + m * (x0 + w / z - t)),
+            "#e3508b",
+            2,
+          );
+          ctx.setLineDash([]);
+        }
+        $("#analysis").innerHTML = metrics([
+          ["Gradient ≈", clean(m)],
+          ["Integral ≈", clean(I)],
+        ]);
+      } else
+        $("#analysis").textContent =
+          "Enter f(x), a trace position and both limits.";
+    }
+    functions.forEach((f, i) => {
+      if (!f) return;
+      const point = (x, y) => {
+        if (!Number.isFinite(y) || y < 0 || y > h) return;
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, 7);
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      };
+      let roots = [],
+        last;
+      ctx.beginPath();
+      ctx.strokeStyle = colors[i];
+      ctx.lineWidth = 2.6;
+      for (let j = 0; j <= w * 2; j++) {
+        let x = x0 + j / (2 * z),
+          v = f(x),
+          y = Y(v);
+        if (Number.isFinite(y) && Math.abs(y) < 1e6) {
+          if (
+            last == null ||
+            (Math.abs(y - Y(last)) > h &&
+              Math.abs(Y(f(x - 0.25 / z)) - (y + Y(last)) / 2) > 5)
+          )
+            ctx.moveTo(j / 2, y);
+          else ctx.lineTo(j / 2, y);
+          if (last != null && ((v === 0 && last !== 0) || v * last < 0)) {
+            let l = x - 0.5 / z,
+              r = x;
+            if (v !== 0)
+              for (let k = 0; k < 40; k++) {
+                let m = (l + r) / 2;
+                if (f(m) * last > 0) l = m;
+                else r = m;
+              }
+            if (Math.abs(f(r)) < 1e-7) roots.push(Math.abs(r) < 1e-10 ? 0 : r);
+          }
+          last = v;
+        } else last = null;
+      }
+      ctx.stroke();
+      roots.forEach((x) => point(X(x), Y(0)));
+      point(X(t), Y(f(t)));
+      rows.push([
+        "fgh"[i] + "(" + fmt(t) + ")",
+        fmt(f(t)) +
+          (roots.length
+            ? '<br><small style="font-size:12px">Roots ≈ ' +
+              roots.slice(0, 6).map(fmt).join(", ") +
+              "</small>"
+            : ""),
+      ]);
+    });
+    $("#readout").innerHTML = metrics(rows);
+    $(".scroll").innerHTML =
+      "<table><tr><th>x</th>" +
+      functions
+        .map((f, i) => (f ? "<th>" + "fgh"[i] + "(x)</th>" : ""))
+        .join("") +
+      "</tr>" +
+      seq(13, (j) => {
+        let x = t + (j - 6) * step;
+        return (
+          "<tr><td>" +
+          fmt(x) +
+          "</td>" +
+          functions
+            .map((f) => (f ? "<td>" + fmt(f(x)) + "</td>" : ""))
+            .join("") +
+          "</tr>"
+        );
+      }) +
+      "</table>";
+  }
+  $("#inputs").oninput = update;
+  $("#trig").onclick = (e) => {
+    deg = !deg;
+    e.target.textContent = deg ? "DEGREES" : "RADIANS";
+    update();
+  };
+  $("#demo").onclick = () => {
+    $("#f0").value = "sin(x)";
+    $("#f1").value = "cos(x)";
+    $("#f2").value = "";
+    if (deg) $("#trig").click();
+    $("#reset").click();
+  };
+  $("#reset").onclick = () => {
+    cx = cy = 0;
+    z = 38;
+    $("#trace").value = 0;
+    update();
+  };
+  $("#in").onclick = () => {
+    z = Math.min(1400, z * 1.5);
+    draw();
+  };
+  $("#out").onclick = () => {
+    z = Math.max(0.25, z / 1.5);
+    draw();
+  };
+  c.onpointerdown = (e) => {
+    c.setPointerCapture(e.pointerId);
+    drag = [e.clientX, e.clientY, cx, cy];
+  };
+  c.onpointermove = (e) => {
+    if (!drag) return;
+    cx = drag[2] - (e.clientX - drag[0]) / z;
+    cy = drag[3] + (e.clientY - drag[1]) / z;
+    draw();
+  };
+  c.onpointerup = (e) => {
+    if (drag && Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 4) {
+      $("#trace").value = fmt(drag[2] + (e.offsetX - c.clientWidth / 2) / z);
+      cx = drag[2];
+      cy = drag[3];
+    }
+    drag = null;
+    draw();
+  };
+  c.onpointercancel = () => (drag = null);
+  $("#png").onclick = () => {
+    let a = document.createElement("a");
+    a.download = "Arclumea-graph.png";
+    a.href = c.toDataURL();
+    a.click();
+  };
+  observer = new ResizeObserver(draw);
+  observer.observe(c);
+  window.onresize = draw;
+  update();
+}
+
+const controls = {
+  flight: [
+    ["Speed / m s⁻¹", 1, 70, 25],
+    ["Angle / °", 1, 89, 45],
+    ["Gravity / m s⁻²", 1, 25, 9.81, 0.01],
+  ],
+  spring: [
+    ["Arrangement", ["Series", "Parallel", "Mixed • k₁ then two k₂"]],
+    ["k₁ / N m⁻¹", 10, 500, 200, 5],
+    ["k₂ / N m⁻¹", 10, 500, 200, 5],
+    ["Load / N", 0, 50, 20],
+  ],
+  shape: [
+    [
+      "Molecule",
+      [
+        "CO₂ · carbon dioxide",
+        "H₂O · water",
+        "NH₃ · ammonia",
+        "CH₄ · methane",
+        "BF₃ · boron trifluoride",
+        "SF₆ · sulfur hexafluoride",
+      ],
+    ],
+    ["Rotate / °", 0, 360, 25],
+    ["Tilt / °", -90, 90, 15],
+  ],
+  unit: [["Angle / °", -360, 720, 45]],
+  vector: ["A horizontal", "A vertical", "B horizontal", "B vertical"].map(
+    (q, i) => [q, -10, 10, [3, 5, 4, -2][i]],
+  ),
+  slope: [
+    ["Mass / kg", 1, 100, 10],
+    ["Slope / °", 0, 90, 30],
+    ["Friction coefficient", 0, 1, 0.3, 0.01],
+  ],
+  atom: [
+    ["Isotope 1 mass / u", 1, 250, 35, 0.01],
+    ["Isotope 2 mass / u", 1, 250, 37, 0.01],
+    ["Isotope 1 abundance / %", 0, 100, 75, 0.1],
+  ],
+  quad: [
+    ["a", -10, 10, 1, 0.5],
+    ["b", -10, 10, -2, 0.5],
+    ["c", -10, 10, -3, 0.5],
+  ],
+  collision: [
+    ["Mass A / kg", 1, 20, 2],
+    ["Mass B / kg", 1, 20, 3],
+    ["A velocity / m s⁻¹", 1, 15, 6],
+    ["B velocity / m s⁻¹", -15, 0, -2],
+    ["Restitution", 0, 1, 0.8, 0.01],
+  ],
+  moles: [
+    ["Mass / g", "10"],
+    ["Molar mass / g mol⁻¹", "40"],
+    ["Solution volume / cm³", "250"],
+  ],
+  gas: [
+    ["Amount / mol", 0.1, 5, 1, 0.1],
+    ["Temperature / K", 100, 900, 300],
+    ["Volume / dm³", 1, 100, 25],
+  ],
+  stats: [["Data • commas or spaces", "1, 3, 4, 4, 5, 7, 8, 12"]],
+};
+const rad = (a) => (a * Math.PI) / 180;
+const clean = (n) => fmt(Math.abs(n) < 1e-12 ? 0 : n);
+const arrow = (x, y, X, Y, c = "currentColor") => {
+  let a = Math.atan2(Y - y, X - x);
+  return Math.hypot(X - x, Y - y) < 0.01
+    ? dot(x, y, 3, c)
+    : line("M" + x + " " + y + "L" + X + " " + Y, c, 3) +
+        line(
+          "M" +
+            (X - 9 * Math.cos(a + 0.55)) +
+            " " +
+            (Y - 9 * Math.sin(a + 0.55)) +
+            "L" +
+            X +
+            " " +
+            Y +
+            "L" +
+            (X - 9 * Math.cos(a - 0.55)) +
+            " " +
+            (Y - 9 * Math.sin(a - 0.55)),
+          c,
+          3,
+        );
+};
+function lab(id) {
+  const cfg = controls[id],
+    input = $("#inputs"),
+    res = $("#results");
+  input.innerHTML =
+    '<div class="row between"><h3>Parameters</h3><button id="reset">Reset</button></div>' +
+    cfg
+      .map(
+        ([title, l, h, v, s], i) =>
+          `<label class="control"><span class="row between">${title}<output></output></span>${Array.isArray(l) ? '<select class="field">' + l.map((x, j) => '<option value="' + j + '">' + x + "</option>").join("") + "</select>" : typeof l === "string" ? '<input class="field" value="' + l + '">' : `<input type="range" min="${l}" max="${h}" value="${v}" step="${s || 1}">`}</label>`,
+      )
+      .join("") +
+    '<button class="primary" id="run">Launch projectile ' +
+    icon("arrow") +
+    "</button>";
+  if (id !== "flight") $("#run").remove();
+  function render() {
+    cancelAnimationFrame(frame);
+    let [a, b, c, d, e] = [
+      ...input.querySelectorAll("input:not(.exact),select"),
+    ].map((el) => {
+      if (el.type === "range")
+        el.parentNode.querySelector("output").textContent = el.value;
+      return id === "stats"
+        ? el.value
+        : el.value.trim()
+          ? Number(el.value)
+          : NaN;
+    });
+    let body = "",
+      rows = [],
+      note = "",
+      green = "#10aa99",
+      orange = "#ef8743";
+    try {
+      switch (id) {
+        case "flight": {
+          let { h, r, time, at } = flight(a, b, c),
+            s = Math.min(340 / r, 175 / h),
+            x = 200 - (r * s) / 2;
+          body =
+            line("M10 205H390", "#8493aa") +
+            line(
+              `M${x} 205Q200 ${205 - 2 * h * s} ${400 - x} 205`,
+              green,
+              2.5,
+              'stroke-dasharray="5 5"',
+            ) +
+            dot(x, 205, 7, orange, 'id="ball"') +
+            label(200, 228, fmt(r) + " m") +
+            label(200, 192 - h * s, fmt(h) + " m");
+          rows = [
+            ["Range / m", fmt(r)],
+            ["Peak / m", fmt(h)],
+            ["Flight / s", fmt(time)],
+          ];
+          note =
+            "Resolve the launch speed into uₓ = v cos θ and uᵧ = v sin θ. At the top, vertical velocity is zero. Flight time = 2uᵧ/g and range = uₓ × time. Air resistance is ignored and both ends are level. Try complementary angles.";
+          $("#run").onclick = () => {
+            cancelAnimationFrame(frame);
+            let start = performance.now();
+            function tick(t) {
+              let p = Math.min(1, Math.max(0, (t - start) / 3000)),
+                [dx, dy] = at(time * p);
+              $("#ball").setAttribute("cx", x + dx * s);
+              $("#ball").setAttribute("cy", 205 - dy * s);
+              $("#clock").textContent =
+                "Simulation time " + (p * time).toFixed(2) + " s";
+              if (p < 1) frame = requestAnimationFrame(tick);
+            }
+            frame = requestAnimationFrame(tick);
+          };
+          break;
+        }
+        case "spring": {
+          let k = springs(b, c, a),
+            ext = d / k,
+            h = 54 + 11 * Math.log1p(ext * 6),
+            y = 18 + h * (a === 1 ? 1 : 2);
+          const pair = (y) => coil(149, y, h) + coil(228, y, h);
+          body =
+            line("M120 18H280", "currentColor", 5) +
+            (a === 1
+              ? pair(18)
+              : coil(188, 18, h) +
+                line("M150 " + (18 + h) + "h100") +
+                (a === 2 ? pair(18 + h) : coil(188, 18 + h, h))) +
+            line("M146 " + y + "H254", "currentColor", 4) +
+            label(200, y + 19, d + " N") +
+            label(102, 44, "k₁") +
+            label(a === 1 ? 290 : 104, a === 1 ? 44 : h + 48, "k₂");
+          rows = [
+            ["Effective k / N m⁻¹", fmt(k)],
+            ["Extension / m", fmt(ext)],
+            ["Energy / J", fmt(0.5 * d * ext)],
+          ];
+          note =
+            [
+              "Series springs carry the same force. Add the extensions, so 1/k = 1/k₁ + 1/k₂.",
+              "Parallel springs extend equally. Add their forces, so k = k₁ + k₂.",
+              "Combine the two parallel k₂ springs first. Then 1/k = 1/k₁ + 1/(2k₂).",
+            ][a] +
+            " Treat the system as one ideal spring. Extension = F/k and stored energy = ½F × extension. Diagram is schematic.";
+          break;
+        }
+        case "unit": {
+          let x = Math.cos(rad(a)),
+            y = Math.sin(rad(a)),
+            X = 200 + 93 * x,
+            Y = 120 - 93 * y;
+          body =
+            dot(
+              200,
+              120,
+              93,
+              "none",
+              'stroke="currentColor" stroke-width="2"',
+            ) +
+            line("M78 120H322M200 7V233", "#8994aa") +
+            line("M200 120H" + X, green, 4) +
+            line("M" + X + " 120V" + Y, orange, 4) +
+            line("M200 120L" + X + " " + Y) +
+            dot(X, Y, 5) +
+            label(328, 126, "1") +
+            label(187, 20, "1");
+          rows = [
+            ["Radians", clean(rad(a))],
+            ["cos θ", clean(x)],
+            ["sin θ", clean(y)],
+            ["tan θ", Math.abs(x) < 1e-12 ? "undefined" : clean(y / x)],
+          ];
+          note =
+            "The radius is 1. The horizontal coordinate is cos θ and the vertical coordinate is sin θ. Divide sin θ by cos θ for tan θ. When cos θ = 0 this division is undefined.";
+          break;
+        }
+        case "vector": {
+          let x = a + c,
+            y = b + d,
+            l = Math.hypot(x, y),
+            s = Math.min(
+              150 / Math.max(1, Math.abs(a), Math.abs(x)),
+              92 / Math.max(1, Math.abs(b), Math.abs(y)),
+            );
+          body =
+            line("M15 120H385M200 8V232", "#8793aa") +
+            arrow(200, 120, 200 + a * s, 120 - b * s, green) +
+            arrow(200 + a * s, 120 - b * s, 200 + x * s, 120 - y * s, orange) +
+            arrow(200, 120, 200 + x * s, 120 - y * s) +
+            label(200, 235, "A (teal) + B (orange)");
+          rows = [
+            ["A + B", "(" + x + ", " + y + ")"],
+            ["Magnitude", fmt(l)],
+            [
+              "Direction",
+              l
+                ? fmt(((Math.atan2(y, x) * 180) / Math.PI + 360) % 360) + "°"
+                : "undefined",
+            ],
+          ];
+          note =
+            "Move the tail of B to the head of A. Add horizontal and vertical components separately. Magnitude = √(x² + y²). Direction is anticlockwise from the positive horizontal axis.";
+          break;
+        }
+        case "slope": {
+          let w = a * 9.81,
+            f = w * Math.sin(rad(b)),
+            R = b === 90 ? 0 : w * Math.cos(rad(b)),
+            fr = Math.min(f, c * R);
+          body =
+            '<g transform="rotate(' +
+            -b +
+            ' 200 130)">' +
+            line("M98 130H302", "currentColor", 4) +
+            '<rect x="174" y="88" width="52" height="42" rx="4" fill="#8392ad"/>' +
+            arrow(200, 109, 200 - (90 * f) / w, 109, orange) +
+            arrow(200, 109, 200 + (90 * fr) / w, 109, green) +
+            arrow(200, 109, 200, 109 + (90 * R) / w) +
+            "</g>";
+          rows = [
+            ["Down slope / N", fmt(f)],
+            ["Normal / N", fmt(R)],
+            ["Friction / N", fmt(fr)],
+            ["Acceleration / m s⁻²", clean((f - fr) / a)],
+          ];
+          note =
+            "Released from rest. Orange shows mg sin θ. Purple shows the perpendicular weight component mg cos θ, balanced by the normal force. Teal friction matches the downhill force up to μR. This model uses the same coefficient for static and sliding friction.";
+          break;
+        }
+        case "collision": {
+          let [u, v] = collide(a, b, c, d, e),
+            E = (x, y) => (a * x * x + b * y * y) / 2;
+          body = [
+            [c, d],
+            [u, v],
+          ]
+            .map(([x, y], i) => {
+              let Y = i * 108 + 67;
+              return (
+                label(200, Y - 40, i ? "After" : "Before") +
+                dot(114, Y, 22, green) +
+                dot(286, Y, 22, orange) +
+                label(114, Y + 5, "A", 14, "white") +
+                label(286, Y + 5, "B", 14, "white") +
+                arrow(114, Y + 28, 114 + 3 * x, Y + 28, green) +
+                arrow(286, Y + 28, 286 + 3 * y, Y + 28, orange)
+              );
+            })
+            .join("");
+          rows = [
+            ["Final A / m s⁻¹", fmt(u)],
+            ["Final B / m s⁻¹", fmt(v)],
+            ["Momentum / kg m s⁻¹", fmt(a * c + b * d)],
+            ["KE lost / J", clean(E(c, d) - E(u, v))],
+          ];
+          note =
+            "Right is positive. With no external impulse, total momentum stays constant. Relative separation speed = restitution × approach speed. At 1 kinetic energy is conserved. At 0 the objects leave with a common velocity.";
+          break;
+        }
+        case "quad": {
+          let { d, h, k, roots } = quadratic(a, b, c);
+          let scale = Math.min(
+            150 / (Math.abs(h) + Math.sqrt(Math.abs(k / a)) + 2),
+            84 / (Math.abs(k) + 1),
+          );
+          body =
+            '<defs><clipPath id="plot"><rect width="400" height="240"/></clipPath></defs>' +
+            line("M0 120H400M200 0V240", "#8593aa") +
+            line(
+              "M" +
+                seq(401, (i) => {
+                  let x = (i - 200) / scale;
+                  return (
+                    i + " " + (120 - (a * x * x + b * x + c) * scale) + " "
+                  );
+                }),
+              "currentColor",
+              2.5,
+              'clip-path="url(#plot)"',
+            ) +
+            roots.map((x) => dot(200 + x * scale, 120, 4, green)).join("") +
+            dot(200 + h * scale, 120 - k * scale, 4, orange);
+          rows = [
+            ["Discriminant", fmt(d)],
+            ["Real roots", roots.map(fmt).join(", ") || "None"],
+            ["Vertex", "(" + fmt(h) + ", " + fmt(k) + ")"],
+          ];
+          note =
+            "For ax² + bx + c, calculate b² − 4ac = " +
+            fmt(d) +
+            ". " +
+            (d < 0
+              ? "Negative means no real roots."
+              : d === 0
+                ? "Zero means a repeated root."
+                : "Positive means two real roots.") +
+            " Use x = (−b ± √D)/(2a). The vertex lies on x = −b/(2a).";
+          break;
+        }
+        case "stats": {
+          let x = a
+            .trim()
+            .split(/[\s,]+/)
+            .map(Number);
+          if (
+            !a.trim() ||
+            /(^\s*,)|(,\s*,)|(,\s*$)/.test(a) ||
+            x.some((v) => !Number.isFinite(v) || Math.abs(v) > 1e100) ||
+            x.length > 1000
+          )
+            throw Error("Enter 1–1000 finite values up to 10¹⁰⁰ in magnitude.");
+          let { mean, median, sd } = stats(x),
+            lo = Math.min(...x),
+            hi = Math.max(...x),
+            n = hi === lo ? 1 : Math.min(20, Math.ceil(Math.sqrt(x.length))),
+            bins = Array(n).fill(0);
+          x.forEach(
+            (v) =>
+              bins[
+                Math.min(n - 1, Math.floor(((v - lo) / (hi - lo || 1)) * n))
+              ]++,
+          );
+          body =
+            seq(n, (i) => {
+              let h = (155 * bins[i]) / Math.max(...bins);
+              return (
+                `<rect x="${40 + (320 * i) / n}" y="${193 - h}" width="${320 / n - 2}" height="${h}" fill="currentColor"/>` +
+                label(40 + (320 * (i + 0.5)) / n, 184 - h, bins[i], 10)
+              );
+            }) +
+            label(55, 216, fmt(lo)) +
+            label(345, 216, fmt(hi));
+          rows = [
+            ["Count", x.length],
+            ["Mean", fmt(mean)],
+            ["Median", fmt(median)],
+            ["Population σ", fmt(sd)],
+            [
+              "Sample s",
+              x.length > 1
+                ? fmt(sd * Math.sqrt(x.length / (x.length - 1)))
+                : "undefined",
+            ],
+            ["Range", fmt(hi - lo)],
+          ];
+          note =
+            "Bars show frequencies in equal-width intervals. The mean is the total divided by n. For variance, sum squared deviations from the mean and divide by n (population) or n − 1 (sample). Take the square root for standard deviation.";
+          break;
+        }
+        case "moles": {
+          if (
+            ![a, b, c].every(
+              (v) => Number.isFinite(v) && v > 0 && v <= 1e12 && v >= 1e-12,
+            )
+          )
+            throw Error("Use positive values from 10⁻¹² to 10¹².");
+          rows = [
+            ["Amount / mol", fmt(a / b)],
+            ["Volume / dm³", fmt(c / 1000)],
+            ["Concentration / mol dm⁻³", fmt(((a / b) * 1000) / c)],
+          ];
+          note =
+            "First n = m/M = " +
+            a +
+            " ÷ " +
+            b +
+            " mol. Divide the volume in cm³ by 1000 to convert to dm³. Then c = n/V. Use the final solution volume.";
+          body =
+            label(200, 98, "n = m / M", 32) +
+            label(200, 160, "c = n / V", 32, green);
+          break;
+        }
+        case "gas": {
+          let p = (a * 8.314462618 * b) / c;
+          rows = [
+            ["Pressure / kPa", fmt(p)],
+            ["Volume / m³", fmt(c / 1000)],
+            ["Temperature / °C", fmt(b - 273.15)],
+          ];
+          body =
+            line("M60 20V210H340V20") +
+            line("M60 " + (200 - c * 1.7) + "h280", "currentColor", 7) +
+            seq(Math.round(a * 20), (i) =>
+              dot(
+                69 + ((i * 109) % 260),
+                206 - (((i * 43) % 100) / 100) * c * 1.7,
+                2.8,
+                b > 500 ? orange : green,
+              ),
+            );
+          note =
+            "pV = nRT for an ideal gas. Use kelvin and R ≈ 8.314 J mol⁻¹ K⁻¹. With volume in dm³ the pressure comes out in kPa. Double the volume at fixed temperature and amount to halve the pressure.";
+          break;
+        }
+        case "atom": {
+          body = seq(100, (i) =>
+            dot(
+              110 + (i % 10) * 20,
+              25 + Math.floor(i / 10) * 20,
+              7,
+              i < Math.round(c) ? green : orange,
+            ),
+          );
+          rows = [
+            ["Isotope 2 / %", fmt(100 - c)],
+            ["Relative atomic mass", fmt((a * c + b * (100 - c)) / 100)],
+          ];
+          note =
+            "Weight each isotopic mass by its fraction. (" +
+            a +
+            " × " +
+            c +
+            " + " +
+            b +
+            " × " +
+            fmt(100 - c) +
+            ") ÷ 100. The dots show percentages rounded to whole atoms. Relative atomic mass has no units.";
+          break;
+        }
+        case "shape": {
+          const tetra = [1, -1].flatMap((x) =>
+            [1, -1].map((y) => [
+              x / Math.sqrt(3),
+              y / Math.sqrt(3),
+              (x * y) / Math.sqrt(3),
+            ]),
+          );
+          let n = [2, 2, 3, 4, 3, 6][a],
+            angle = [180, 104.5, 107, 109.47122, 120, 90][a],
+            t = rad(angle / 2),
+            z = Math.sqrt(Math.max(0, (Math.cos(rad(angle)) + 0.5) / 1.5));
+          const ring = (h) =>
+            Array.from({ length: 3 }, (_, i) => [
+              Math.cos((2 * Math.PI * i) / 3) * Math.sqrt(1 - h * h),
+              h,
+              Math.sin((2 * Math.PI * i) / 3) * Math.sqrt(1 - h * h),
+            ]);
+          const axes = [
+            [1, 0, 0],
+            [-1, 0, 0],
+            [0, 1, 0],
+            [0, -1, 0],
+            [0, 0, 1],
+            [0, 0, -1],
+          ];
+          let points = [
+            axes.slice(0, 2),
+            [
+              [-Math.sin(t), Math.cos(t), 0],
+              [Math.sin(t), Math.cos(t), 0],
+              [0, -0.6, 0.8],
+              [0, -0.6, -0.8],
+            ],
+            [...ring(z), [0, -1, 0]],
+            tetra,
+            ring(0).map(([x, y, z]) => [x, z, y]),
+            axes,
+          ][a];
+          let rotate = ([x, y, z], i) => {
+            let u = x * Math.cos(rad(b)) + z * Math.sin(rad(b)),
+              v = z * Math.cos(rad(b)) - x * Math.sin(rad(b));
+            return [
+              200 + 92 * u,
+              120 + 92 * (y * Math.cos(rad(c)) - v * Math.sin(rad(c))),
+              v * Math.cos(rad(c)) + y * Math.sin(rad(c)),
+              i,
+            ];
+          };
+          let sphere = (x, y, r, col, s) =>
+            dot(x, y, r, col) +
+            dot(x - r * 0.28, y - r * 0.45, r * 0.31, "#ffffff40") +
+            label(x, y + 5, s, 14, "white");
+          let nodes = points.map(rotate);
+          nodes.push([200, 120, 0, -1]);
+          body = nodes
+            .sort((p, q) => p[2] - q[2])
+            .map(([x, y, z, i]) => {
+              if (i === -1)
+                return sphere(
+                  x,
+                  y,
+                  25,
+                  [
+                    "#354258",
+                    "#df493c",
+                    "#3459bb",
+                    "#354258",
+                    "#b45d59",
+                    "#ba8018",
+                  ][a],
+                  "CONCBS"[a],
+                );
+              if (i >= n) return dot(x - 5, y, 4) + dot(x + 5, y, 4);
+              let col = [
+                "#df493c",
+                "#6f879f",
+                "#6f879f",
+                "#6f879f",
+                "#149376",
+                "#149376",
+              ][a];
+              let alpha = Math.atan2(y - 120, x - 200),
+                len = Math.hypot(x - 200, y - 120);
+              return (
+                (len > 25
+                  ? line(
+                      "M" +
+                        (200 + 25 * Math.cos(alpha)) +
+                        " " +
+                        (120 + 25 * Math.sin(alpha)) +
+                        "L" +
+                        x +
+                        " " +
+                        y,
+                      "#9aa6b8",
+                      6,
+                    )
+                  : "") + sphere(x, y, 16 + z * 3, col, "OHHHFF"[a])
+              );
+            })
+            .join("");
+          rows = [
+            [
+              "Shape",
+              [
+                "Linear",
+                "Bent",
+                "Trigonal pyramidal",
+                "Tetrahedral",
+                "Trigonal planar",
+                "Octahedral",
+              ][a],
+            ],
+            ["Angle", a === 5 ? "90° / 180°" : fmt(+angle.toFixed(1)) + "°"],
+            ["Bond regions", n],
+            ["Lone pairs", points.length - n],
+          ];
+          note =
+            "Count electron regions around the central atom. A double bond counts as one region. Lone pairs (paired dots) repel bonding pairs more strongly, reducing the bond angle in water and ammonia compared with methane. Rotate to see depth. Projection angles differ from the 3D angles.";
+          break;
+        }
+      }
+      res.innerHTML =
+        '<div class="lab">' +
+        svg(body) +
+        "</div>" +
+        (id === "flight" ? '<div id="clock">Ready to launch</div>' : "") +
+        metrics(rows) +
+        hint(note);
+    } catch (err) {
+      res.innerHTML = '<p role="alert">' + esc(err.message) + "</p>";
+    }
+  }
+  input.querySelectorAll("input[type=range]").forEach((range) => {
+    let i = [...input.querySelectorAll(".control")].indexOf(range.parentNode);
+    const out = range.parentNode.querySelector("output");
+    const exact = document.createElement("input");
+    exact.type = "number";
+    exact.className = "exact";
+    exact.setAttribute("aria-label", cfg[i][0] + " exact value");
+    for (let prop of ["min", "max", "step", "value"]) exact[prop] = range[prop];
+    out.hidden = true;
+    range.setAttribute("aria-label", cfg[i][0]);
+    range.parentNode.firstElementChild.append(exact);
+    range.oninput = () => (exact.value = range.value);
+    exact.oninput = () => {
+      if (exact.value && exact.validity.valid) range.value = exact.value;
+    };
+    exact.onchange = () => {
+      exact.value = range.value;
+      render();
+    };
+  });
+  input.oninput = render;
+  $("#reset").onclick = () => lab(id);
+  render();
+}
+
+function more(id) {
+  const input = $("#inputs"),
+    res = $("#results");
+  if (id === "inherit") {
+    let options = ["AA", "Aa", "aa"];
+    input.innerHTML =
+      "<h3>Parents</h3>" +
+      seq(
+        2,
+        (i) =>
+          '<label class="control">Parent ' +
+          (i + 1) +
+          '<select class="field">' +
+          options
+            .map(
+              (g) =>
+                "<option " +
+                (g === "Aa" ? "selected" : "") +
+                ">" +
+                g +
+                "</option>",
+            )
+            .join("") +
+          "</select></label>",
+      ) +
+      "<p>In this fictional plant, A gives purple petals and is completely dominant over a, which gives white petals in aa.</p>";
+    input.onchange = () => {
+      let [a, b] = [...input.querySelectorAll("select")].map((e) => e.value),
+        counts = [0, 0, 0];
+      res.innerHTML =
+        "<h3>Punnett square</h3><table><tr><th>×</th>" +
+        seq(2, (i) => "<th>" + a[i] + "</th>") +
+        "</tr>" +
+        seq(
+          2,
+          (i) =>
+            "<tr><th>" +
+            b[i] +
+            "</th>" +
+            seq(2, (j) => {
+              let gene = [a[j], b[i]].sort().join("");
+              counts[options.indexOf(gene)]++;
+              return (
+                '<td style="font-size:24px;padding:22px;background:' +
+                (gene === "aa" ? "var(--bg)" : "var(--soft)") +
+                '">' +
+                gene +
+                "</td>"
+              );
+            }) +
+            "</tr>",
+        ) +
+        "</table>" +
+        metrics(options.map((g, i) => [g, counts[i] * 25 + "%"])) +
+        hint(
+          "Purple petals " +
+            (100 - counts[2] * 25) +
+            "% · White petals " +
+            counts[2] * 25 +
+            "%. Each cell has probability ¼. These are probabilities for each offspring, not a guaranteed split in four plants.",
+        );
+    };
+    input.onchange();
+  } else if (id === "sort") {
+    input.innerHTML =
+      '<h3>Bubble sort</h3><label>2–12 positive integers<input class="field" value="7, 3, 9, 2, 6, 4"></label><div class="row" style="margin-top:16px"><button id="prev">Back</button><button class="primary" id="step">Next comparison</button><button id="shuffle">Shuffle</button><button id="restart">Restart</button></div>';
+    let field = input.querySelector("input"),
+      states = [],
+      k = 0;
+    function draw() {
+      let s = states[k];
+      $("#prev").disabled = !k;
+      $("#step").disabled = k >= states.length - 1;
+      if (!s) {
+        res.textContent = "Enter 2–12 integers from 1 to 999.";
+        return;
+      }
+      let [a, j, count, swaps, pass] = s;
+      res.innerHTML =
+        svg(
+          seq(a.length, (i) => {
+            let x = 10 + (380 * i) / a.length,
+              w = 380 / a.length - 4,
+              h = (156 * a[i]) / Math.max(...a);
+            return (
+              `<rect x="${x}" y="${200 - h}" width="${w}" height="${h}" fill="${i === j || i === j + 1 ? "#ec8847" : "#7564db"}" rx="4"/>` +
+              label(x + w / 2, 189 - h, a[i])
+            );
+          }),
+        ) +
+        metrics([
+          ["Pass", pass],
+          ["Comparisons", count],
+          ["Swaps", swaps],
+        ]) +
+        hint(
+          j < 0
+            ? "Sorted. With a shorter unsorted section on each pass, this version always performs n(n − 1)/2 comparisons."
+            : a[j] +
+                " and " +
+                a[j + 1] +
+                (a[j] > a[j + 1]
+                  ? " are out of order. Swap them."
+                  : " are in order. Keep them in place.") +
+                " Each pass moves the largest remaining value to the end of the unsorted section.",
+        );
+    }
+    function init() {
+      let a = field.value
+        .trim()
+        .split(/[\s,]+/)
+        .map(Number);
+      k = 0;
+      states = [];
+      if (
+        a.length < 2 ||
+        a.length > 12 ||
+        a.some((x) => !Number.isInteger(x) || x < 1 || x > 999)
+      )
+        return draw();
+      let swaps = 0;
+      for (let i = a.length - 1; i > 0; i--)
+        for (let j = 0; j < i; j++) {
+          states.push([a.slice(), j, states.length, swaps, a.length - i]);
+          if (a[j] > a[j + 1]) {
+            [a[j], a[j + 1]] = [a[j + 1], a[j]];
+            swaps++;
+          }
+        }
+      states.push([a, -2, states.length, swaps, a.length - 1]);
+      draw();
+    }
+    field.oninput = init;
+    $("#restart").onclick = init;
+    $("#prev").onclick = () => {
+      k--;
+      draw();
+    };
+    $("#step").onclick = () => {
+      k++;
+      draw();
+    };
+    $("#shuffle").onclick = () => {
+      let a = states[0]?.[0].slice() || [1, 2, 3, 4, 5];
+      for (let i = a.length - 1; i; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      field.value = a.join(", ");
+      init();
+    };
+    init();
+  } else {
+    input.innerHTML =
+      "<h3>Market conditions</h3>" +
+      [
+        "Demand intercept",
+        "Supply intercept",
+        "Demand slope magnitude",
+        "Supply slope",
+      ]
+        .map(
+          (n, i) =>
+            '<label class="control">' +
+            n +
+            ' <output></output><input type="range" min="' +
+            [50, 0, 1, 1][i] +
+            '" max="' +
+            [120, 45, 6, 6][i] +
+            '" value="' +
+            [90, 10, 2, 2][i] +
+            '"></label>',
+        )
+        .join("");
+    input.oninput = () => {
+      let [a, b, c, d] = [...input.querySelectorAll("input")].map((el) => {
+        el.previousElementSibling.textContent = el.value;
+        return +el.value;
+      });
+      let p = (a - b) / (c + d),
+        q = b + d * p,
+        X = (x) => 46 + (310 * x) / a,
+        Y = (y) => 202 - (170 * y * c) / a;
+      let top = Math.min(a / c, (a - b) / d);
+      res.innerHTML =
+        svg(
+          line("M46 22V202H370M" + X(q) + " 202V" + Y(p) + "H46", "#8995ac") +
+            line("M46 32L356 202", "#0aa493", 3) +
+            line(
+              "M" + X(b) + " 202L" + X(b + d * top) + " " + Y(top),
+              "#8467e4",
+              3,
+            ) +
+            dot(X(q), Y(p), 5, "#f99837") +
+            label(45, 15, "Price") +
+            label(342, 226, "Quantity") +
+            label(20, Y(p), +p.toFixed(1), 11) +
+            label(X(q), 216, +q.toFixed(1), 11),
+        ) +
+        metrics([
+          ["Price", fmt(p)],
+          ["Quantity", fmt(q)],
+        ]) +
+        hint(
+          "Demand (teal) Q = " +
+            a +
+            " − " +
+            c +
+            "P. Supply (purple) Q = " +
+            b +
+            " + " +
+            d +
+            "P. At equilibrium both quantities match, so P = (" +
+            a +
+            " − " +
+            b +
+            ") / (" +
+            c +
+            " + " +
+            d +
+            "). Axes rescale to show the demand intercepts.",
+        );
+    };
+    input.oninput();
+  }
+}
+
+function question(id) {
+  const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  let a = rand(2, 9),
+    b = rand(2, 9),
+    c = rand(1, 6),
+    u = rand(1, 9),
+    v = rand(1, 8),
+    x = rand(2, 6),
+    angle = rand(1, 5) * 15;
+  switch (id) {
+    case "inherit": {
+      let parents = ["AA", "Aa", "aa"],
+        m = rand(0, 2),
+        n = rand(0, 2),
+        recessive = c % 2;
+      return [
+        "In a fictional plant, A is completely dominant over a. What percentage of offspring of " +
+          parents[m] +
+          " × " +
+          parents[n] +
+          " would show the " +
+          (recessive ? "recessive" : "dominant") +
+          " trait?",
+        recessive ? 25 * m * n : 100 - 25 * m * n,
+        "Count the aa cells in a two by two grid.",
+        "Each parent passes one allele. P(aa) = " +
+          m +
+          "/2 × " +
+          n +
+          "/2. " +
+          (recessive
+            ? "Multiply by 100."
+            : "Subtract this probability from 1 and multiply by 100."),
+      ];
+    }
+    case "sort":
+      return [
+        "In a full left-to-right bubble sort pass on " +
+          (a + b) +
+          " items, how many adjacent comparisons are made on the first pass?",
+        a + b - 1,
+        "The first comparison uses items 1 and 2.",
+        "There is one comparison per gap between neighbours. Subtract 1 from " +
+          (a + b) +
+          ".",
+      ];
+    case "market":
+      return [
+        "Demand is Qd = " +
+          (a * 10 + b * 5) +
+          " − 2P. Supply is Qs = " +
+          b * 5 +
+          " + 3P. Find the equilibrium price.",
+        2 * a,
+        "Set quantity demanded equal to quantity supplied.",
+        "Subtract " +
+          b * 5 +
+          " and collect price terms. This gives 5P = " +
+          a * 10 +
+          ". Divide by 5.",
+      ];
+    case "graph":
+      return [
+        `For f(x) = ${a}x² − ${b}x + ${c}, find f(−${x}).`,
+        a * x * x + b * x + c,
+        "Put brackets around the negative input.",
+        `(−${x})² = ${x * x}. The linear term becomes +${b * x}. Add ${a * x * x} + ${b * x} + ${c}.`,
+      ];
+    case "calc":
+      return [
+        `Evaluate log₁₀(${10 ** c}) + √${b * b}.`,
+        c + b,
+        "Write the number in the logarithm as a power of ten.",
+        `10^${c} = ${10 ** c}, so the log is ${c}. The square root is ${b}. Add these values.`,
+      ];
+    case "spring": {
+      let k = 50 * a,
+        F = 5 * b;
+      return [
+        `Two identical ${k} N m⁻¹ springs in parallel are connected in series with one more identical spring. Find the total extension in metres under ${F} N.`,
+        (1.5 * F) / k,
+        "Replace the parallel pair with one spring first.",
+        `The pair has stiffness ${2 * k} N m⁻¹. Each series section carries ${F} N. Add the extensions ${F}/${2 * k} + ${F}/${k} m.`,
+      ];
+    }
+    case "shape": {
+      let i = rand(0, 5);
+      return [
+        `What is the approximate smallest bond angle in ${["CO₂", "H₂O", "NH₃", "CH₄", "BF₃", "SF₆"][i]} in degrees? Use the standard A-level model.`,
+        [180, 104.5, 107, 109.5, 120, 90][i],
+        "Count central bonding regions and lone pairs.",
+        [
+          "Two regions point in opposite directions.",
+          "Two lone pairs compress the tetrahedral angle by about 5°.",
+          "One lone pair compresses the tetrahedral angle by about 2.5°.",
+          "Four equivalent bonding pairs form a tetrahedron.",
+          "Three coplanar regions divide 360° equally.",
+          "Six bonds point along the positive and negative coordinate axes. Adjacent bonds are perpendicular.",
+        ][i],
+      ];
+    }
+    case "flight":
+      return [
+        `A ball leaves level ground at ${a * 5} m s⁻¹ and ${angle}° above horizontal. Find its time to return in seconds. Use g = 9.81 m s⁻² and ignore drag.`,
+        (10 * a * Math.sin(rad(angle))) / 9.81,
+        "Resolve vertically. The descent takes as long as the ascent.",
+        `Vertical speed = ${a * 5} sin(${angle}°). Divide by 9.81 for the time to the top, then double.`,
+      ];
+    case "unit": {
+      let t = 30 * rand(0, 11);
+      return [
+        `Find cos(${t}°).`,
+        +clean(Math.cos(rad(t))),
+        "Use the horizontal coordinate on the unit circle.",
+        `The reference angle is ${Math.min(t % 180, 180 - (t % 180))}°. The point is ${t === 90 || t === 270 ? "on the vertical axis" : t > 90 && t < 270 ? "left of the vertical axis" : "right of the vertical axis"}.`,
+      ];
+    }
+    case "moles":
+      return [
+        `Dissolve ${a} g of NaOH (40.0 g mol⁻¹) to make ${50 * b} cm³ of solution. Find the concentration in mol dm⁻³.`,
+        a / 40 / (0.05 * b),
+        "Convert cm³ to dm³ before dividing.",
+        `n = ${a}/40 mol. V = ${50 * b}/1000 dm³. Divide n by V.`,
+      ];
+    case "vector":
+      return [
+        `A = (${a}, −${b}) and B = (−${u}, ${v}). Find the magnitude of A + B.`,
+        Math.hypot(a - u, v - b),
+        "Add components before using Pythagoras.",
+        `Resultant = (${a - u}, ${v - b}). Take √(${(a - u) ** 2} + ${(v - b) ** 2}).`,
+      ];
+    case "slope":
+      return [
+        `A ${a} kg block rests on a ${angle}° incline. Find the normal reaction in N. Use g = 9.81 m s⁻². Only weight and contact forces act.`,
+        a * 9.81 * Math.cos(rad(angle)),
+        "Resolve perpendicular to the surface.",
+        `There is no acceleration into the slope, so R = mg cos θ = ${a} × 9.81 × cos(${angle}°).`,
+      ];
+    case "atom":
+      return [
+        `An element has isotopic masses ${a * 5} u and ${a * 5 + 2} u. The lighter isotope accounts for ${b * 10}%. Find the relative atomic mass.`,
+        a * 5 + 2 * (1 - b / 10),
+        "The fractions must sum to 1.",
+        `Multiply each mass by its abundance. Add ${a * 5} × ${b * 10} and ${a * 5 + 2} × ${100 - b * 10}, then divide by 100.`,
+      ];
+    case "quad":
+      return [
+        `Find the larger root of x² + ${a}x − ${b * (b + a)} = 0.`,
+        b,
+        "Find two integers with the right product and sum.",
+        `Factorise to (x − ${b})(x + ${b + a}) = 0. The roots are ${b} and −${b + a}.`,
+      ];
+    case "collision":
+      return [
+        `A ${a} kg cart moving right at ${u} m s⁻¹ sticks to a ${b} kg cart moving left at ${v} m s⁻¹. Find their final velocity in m s⁻¹, taking right as positive. Ignore external forces.`,
+        (a * u - b * v) / (a + b),
+        "Give leftward momentum a negative sign.",
+        `Total momentum = ${a * u} − ${b * v} kg m s⁻¹. Divide by the combined mass of ${a + b} kg.`,
+      ];
+    case "gas":
+      return [
+        `Find the pressure in kPa of ${a} mol of ideal gas at ${250 + 10 * c} K in ${b * 5} dm³. Use R = 8.314 J mol⁻¹ K⁻¹.`,
+        (a * 8.314 * (250 + 10 * c)) / (b * 5),
+        "Rearrange pV = nRT.",
+        `p = ${a} × 8.314 × ${250 + 10 * c} ÷ ${b * 5}. One kPa dm³ equals one joule.`,
+      ];
+    case "stats":
+      return [
+        `Find the median of ${[a, b, c, u, v, x].join(", ")}.`,
+        stats([a, b, c, u, v, x]).median,
+        "Order the values and average the middle pair.",
+        `Sorted values are ${[a, b, c, u, v, x].sort((a, b) => a - b).join(", ")}. Average positions 3 and 4.`,
+      ];
+  }
+}
+function practice(id, prev = "") {
+  let q = question(id);
+  for (let i = 0; i < 20 && q[0] === prev; i++) q = question(id);
+  let [prompt, answer, tip, solution] = q,
+    done = false,
+    attempted = false;
+  main.innerHTML = `<div class="qform"><div class="row between"><h1>Practice</h1><button class="outline" id="sheet">${icon("print")} Worksheet</button></div><div class="panel"><label class="control">Topic<select id="topic">${tools.map(([k, n, s]) => `<option value="${k}" ${id === k ? "selected" : ""}>${subjects[s]} · ${n}</option>`).join("")}</select></label><div class="row between"><small class="muted" id="score"></small><a target="_blank" rel="noopener" href="#${id}">Open tool ↗</a></div><div class="q">${prompt}</div><p>Enter a number or expression in degrees, without units. Use at least 3 significant figures where needed.</p><form class="row"><input class="field" id="response" placeholder="Your answer" aria-label="Your answer" required autocomplete="off"><button class="primary" id="check">Check answer</button></form><div aria-live="polite" id="feedback"></div><div class="row between" style="margin-top:18px"><button id="tip">Hint</button><button id="show">Worked solution</button><button id="next" class="on">Next ${icon("arrow")}</button></div></div><details><summary>My progress</summary><p>First answers per topic, saved in this browser when storage is available. Revealing a solution before answering counts as a missed attempt.</p><div id="progress"></div><button id="wipe">Reset progress</button></details></div>`;
+  function refresh() {
+    let [hits, total] = score[id] || [0, 0];
+    $("#score").textContent = hits + " / " + total + " correct first time";
+    $("#progress").innerHTML = tools
+      .map(
+        ([key, n]) =>
+          `<div class="row between"><a href="#practice/${key}">${n}</a><span>${(score[key] || [0, 0]).join(" / ")}</span></div>`,
+      )
+      .join("");
+  }
+  refresh();
+  function record(ok) {
+    if (attempted) return;
+    attempted = true;
+    let [hits, total] = score[id] || [0, 0];
+    score[id] = [hits + Number(ok), total + 1];
+    save("score", score);
+    refresh();
+  }
+  function reveal(ok) {
+    record(ok);
+    done = true;
+    $("#check").disabled = true;
+    $("#response").disabled = true;
+    $("#tip").disabled = true;
+    $("#feedback").innerHTML = hint(
+      "<b>" +
+        (ok ? "Correct! " : "") +
+        "Answer ≈ " +
+        fmt(answer) +
+        "</b><br>" +
+        solution,
+    );
+  }
+  $("#topic").onchange = (e) => (location.hash = "practice/" + e.target.value);
+  $("#next").onclick = () => practice(id, prompt);
+  $("#wipe").onclick = () => {
+    if (confirm("Clear all practice scores?")) {
+      score = {};
+      save("score", score);
+      refresh();
+    }
+  };
+  $("#tip").onclick = () => ($("#feedback").innerHTML = hint(tip));
+  $("#show").onclick = () => {
+    if (!done) reveal(false);
+  };
+  $("form").onsubmit = (e) => {
+    e.preventDefault();
+    if (done) return;
+    try {
+      let v = compile($("#response").value, true)();
+      if (!Number.isFinite(v)) throw Error();
+      let tolerance =
+        answer === 0
+          ? 1e-10
+          : 0.50001 * 10 ** (Math.floor(Math.log10(Math.abs(answer))) - 2);
+      if (Math.abs(v - answer) <= tolerance) reveal(true);
+      else {
+        record(false);
+        $("#feedback").innerHTML = hint("<b>Try again.</b> " + tip);
+      }
+    } catch {
+      $("#feedback").textContent =
+        "Enter a valid number or expression, e.g. 3/4.";
+    }
+  };
+  $("#sheet").onclick = () => {
+    let qs = [q];
+    for (let i = 0; i < 200 && qs.length < 6; i++) {
+      let next = question(id);
+      if (!qs.some((a) => a[0] === next[0])) qs.push(next);
+    }
+    let title = "Arclumea · " + get(id)[1];
+    $("aside").innerHTML =
+      [0, 3]
+        .map(
+          (j) =>
+            '<div class="sheet"><h2>' +
+            title +
+            "</h2><p>Give numerical answers to at least 3 significant figures where appropriate.</p>" +
+            qs
+              .slice(j, j + 3)
+              .map(
+                ([p], i) =>
+                  "<section><b>" + (j + i + 1) + ".</b> " + p + "</section>",
+              )
+              .join("") +
+            "</div>",
+        )
+        .join("") +
+      "<h2>Worked answers</h2>" +
+      qs
+        .map(
+          ([, a, , s], i) =>
+            '<p style="margin:20px 0"><b>' +
+            (i + 1) +
+            ". " +
+            fmt(a) +
+            "</b> · " +
+            s +
+            "</p>",
+        )
+        .join("");
+    document.body.classList.add("printing");
+    window.print();
+  };
+}
+window.onafterprint = () => document.body.classList.remove("printing");
+
+
+route()
+    </script>
+  </body>
+</html>
