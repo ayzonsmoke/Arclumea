@@ -161,7 +161,7 @@ function header(route) {
       )}</nav><label class="search">${icon("search", 18)}<input type="search" aria-label="Search tools" placeholder="Search tools…" value="${esc(query)}"><kbd>/</kbd></label><button class="round" aria-label="Toggle theme" onclick="theme()">${icon(dark ? "sun" : "moon", 21)}</button></div>`;
   $(".search input").oninput = (e) => {
     query = e.target.value;
-    filter = -1;
+    if (!["home", "saved"].includes(route)) filter = -1;
     if (!["home", "saved"].includes(route)) {
       history.pushState(null, "", "#home");
       cancelAnimationFrame(frame);
@@ -196,24 +196,58 @@ function home() {
     `<div class="row between tools"><h2>${query ? "Search results" : fav ? "Saved tools" : "Explore tools"}</h2><div class="switch">${["home", "list"].map((x, i) => `<button aria-label="${i ? "List" : "Grid"} view" class="${+list === i ? "on" : ""}" onclick="list=!!${i};save('list',list);home()">${icon(x, 17)}</button>`).join("")}</div></div><div class="filters">${["All tools", ...subjects].map((s, i) => `<button onclick="filter=${i - 1};home()" class="${filter === i - 1 ? "active" : ""}">${icon(["home", "math", "phys", "chem", "bio", "sort", "market"][i], 16)}${s}</button>`).join("")}</div><div class="library ${list ? "list" : ""}"></div>`;
   cards();
 }
+const searchTerms = {
+  graph:
+    "calculus differentiation derivative gradient tangent integration integral graph plot",
+  spring: "hooke hookes law elastic stiffness extension series parallel",
+  shape: "vsepr geometry lone pairs bonding bond angles",
+  calc: "logarithms trigonometry factorial powers",
+  flight: "suvat projectile trajectory gravity launch velocity",
+  unit: "radians degrees trigonometry trig sine cosine tangent",
+  moles: "molar mass chemistry solution molarity concentration",
+  vector: "resultant magnitude direction components",
+  slope: "inclined plane friction normal reaction forces",
+  atom: "isotopes relative atomic mass weighted average",
+  quad: "quadratic formula discriminant roots parabola vertex",
+  collision: "momentum restitution kinetic energy elastic inelastic",
+  gas: "ideal gas law pV nRT pressure volume temperature",
+  stats: "mean median standard deviation variance histogram",
+  inherit: "genetics punnett square dominant recessive alleles",
+  sort: "bubble sort algorithm comparisons swaps",
+  market: "economics equilibrium price quantity supply demand",
+};
 function cards() {
+  const normalise = (s) =>
+    s
+      .toLowerCase()
+      .replace(/['’]/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  const words = normalise(query).split(/\s+/);
+  function matches(id, n, s, d) {
+    const haystack = normalise(
+      [id, n, subjects[s], s === 0 ? "maths" : "", d, searchTerms[id]].join(
+        " ",
+      ),
+    );
+    return words.every((word) => haystack.includes(word));
+  }
   $(".library").innerHTML =
     tools
       .filter(
         ([id, n, s, d]) =>
           (location.hash !== "#saved" || saved.includes(id)) &&
           (filter === -1 || filter === s) &&
-          [id, n, subjects[s], d]
-            .join(" ")
-            .toLowerCase()
-            .includes(query.trim().toLowerCase()),
+          matches(id, n, s, d),
       )
       .map(
         ([id, n, s, d, t]) =>
           `<article class="card" style="--tone:${tones[t][0]};--wash:${tones[t][1]}"><a href="#${id}"><div class="art" aria-hidden="true">${art(id)}</div><div class="copy"><small>${subjects[s]}</small><h3>${n}</h3><p>${d}</p></div></a>${bookmark(id)}</article>`,
       )
       .join("") ||
-    '<div class="empty"><h3>No tools here yet</h3><p>Use the bookmark button on any tool to keep it in Saved.</p><a href="#home" onclick="clearSearch()">Explore all tools</a></div>';
+    (query.trim() || filter !== -1
+      ? '<div class="empty" role="status"><h3>No matching tools</h3><p>Try a topic like momentum or clear the filters.</p><button class="outline" style="margin:auto" onclick="clearSearch()">Clear filters</button></div>'
+      : '<div class="empty"><h3>No tools here yet</h3><p>Use the bookmark button on any tool to keep it in Saved.</p><a href="#home" onclick="clearSearch()">Explore all tools</a></div>');
 }
 function route() {
   cancelAnimationFrame(frame);

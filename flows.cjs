@@ -17,6 +17,20 @@ const { chromium } = require("playwright-core"),
       require("url").pathToFileURL(require("path").resolve("Arclumea.html"))
         .href,
     );
+    await p.fill(".search input", "Hooke’s law");
+    assert.equal(
+      await p
+        .locator(".card h3")
+        .allTextContents()
+        .then((t) => t.join()),
+      "Spring lab",
+    );
+    await p.fill(".search input", "deviation standard");
+    assert.equal(await p.innerText(".card h3"), "Statistics");
+    await p.getByRole("button", { name: "Physics", exact: true }).click();
+    await p.fill(".search input", "chemistry");
+    await p.getByRole("button", { name: "Clear filters" }).click();
+    assert.equal(await p.locator(".card").count(), 17);
     await p.click('[aria-label="Save Spring lab"]');
     await p.reload();
     await p.click('nav a[href="#saved"]');
