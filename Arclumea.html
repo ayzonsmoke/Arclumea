@@ -1378,7 +1378,25 @@ function header(route) {
       .join(
         "",
       )}</nav><label class="search">${icon("search", 18)}<input type="search" aria-label="Search tools" placeholder="Search tools…" value="${esc(query)}"><kbd>/</kbd></label><button class="round" aria-label="Toggle theme" onclick="theme()">${icon(dark ? "sun" : "moon", 21)}</button></div>`;
-  $(".search input").oninput = (e) => {
+  const search = $(".search input");
+  search.setAttribute("aria-keyshortcuts", "/");
+  search.setAttribute("aria-label", "Search tools");
+  search.title = "Press Enter to open the first result or Escape to clear";
+  search.onkeydown = (e) => {
+    if (e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      if (search.value) {
+        search.value = "";
+        search.dispatchEvent(new Event("input"));
+      } else search.blur();
+    }
+    if (e.key === "Enter" && search.value.trim()) {
+      e.preventDefault();
+      document.querySelector(".library .card a")?.click();
+    }
+  };
+  search.oninput = (e) => {
     query = e.target.value;
     if (!["home", "saved"].includes(route)) filter = -1;
     if (!["home", "saved"].includes(route)) {
@@ -1386,7 +1404,9 @@ function header(route) {
       cancelAnimationFrame(frame);
       observer?.disconnect();
       window.onresize = null;
+      const caret = search.selectionStart;
       header("home");
+      $(".search input").setSelectionRange(caret, caret);
       $(".search input").focus();
     }
     home();
@@ -1491,7 +1511,14 @@ function route() {
 }
 window.onhashchange = route;
 document.addEventListener("keydown", (e) => {
-  if (e.key === "/" && !["INPUT", "SELECT"].includes(e.target.tagName)) {
+  if (
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    !e.isComposing &&
+    e.key === "/" &&
+    !["INPUT", "SELECT"].includes(e.target.tagName)
+  ) {
     e.preventDefault();
     $(".search input").focus();
   }
