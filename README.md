@@ -27,7 +27,7 @@ Graphs sample points. Very steep, oscillatory or discontinuous functions can be 
 
 ## Local development
 
-Use Node 22+ and run node build.cjs to assemble template.html, the styles and local scripts into Arclumea.html. Edit the sources, then rebuild. No production dependencies. The package is private. The website entry point is index.html. Copy the rebuilt Arclumea.html to index.html before deploying changes.
+Use Node 22+ and run node build.cjs to assemble template.html, the styles and local scripts into Arclumea.html. Edit the sources, then rebuild. No production dependencies. The package is private. The website entry point is index.html. The build writes the same HTML to both files. Commit both after rebuilding.
 
 Run node test.cjs for numerical tests. To run the browser checks, install the development dependency with npm install, have Chrome installed, then run npm run verify. check.cjs checks four viewport widths. flows.cjs covers interactions with networking disabled. Set CAPTURE=1 for diagnostic screenshots. Manual iPad Safari testing is still needed.
 
